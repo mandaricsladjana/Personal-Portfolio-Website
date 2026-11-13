@@ -1,5 +1,4 @@
 export default {
-    id: "sql-cleaning-nashville",
 
     overview: {
         eyebrow: "Project Overview",

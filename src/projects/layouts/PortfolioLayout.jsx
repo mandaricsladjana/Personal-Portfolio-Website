@@ -19,7 +19,7 @@ import {
     Sparkles,
 } from "lucide-react";
 
-import { projects } from "@/data/projects";
+import { getAdjacentProjects } from "./adjacentProjects";
 
 /*
 |--------------------------------------------------------------------------
@@ -69,31 +69,11 @@ const renderFormattedText = (text, dark = true) => {
     });
 };
 
-const PersonalPortfolioDetails = ({ project, details }) => {
+const PortfolioLayout = ({ project, details }) => {
     const overview = details?.overview || {};
     const sections = details?.sections || [];
 
-    const currentProjectIndex = projects.findIndex(
-        (item) =>
-            item.id === project?.id ||
-            item.slug === project?.slug ||
-            item.title === project?.title
-    );
-
-    const previousProject =
-        currentProjectIndex >= 0 && projects.length > 1
-            ? projects[
-                  (currentProjectIndex - 1 + projects.length) %
-                      projects.length
-              ]
-            : null;
-
-    const nextProject =
-        currentProjectIndex >= 0 && projects.length > 1
-            ? projects[
-                  (currentProjectIndex + 1) % projects.length
-              ]
-            : null;
+    const { previousProject, nextProject } = getAdjacentProjects(project?.id);
 
     /*
     |--------------------------------------------------------------------------
@@ -1608,4 +1588,4 @@ const TechPill = ({ text }) => (
     </span>
 );
 
-export default PersonalPortfolioDetails;
+export default PortfolioLayout;

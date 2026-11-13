@@ -1,5 +1,4 @@
 const GlowByAnaduWebshop = {
-    id: "glowbyanadu_webshop",
 
     overview: {
         eyebrow: "Web Development",

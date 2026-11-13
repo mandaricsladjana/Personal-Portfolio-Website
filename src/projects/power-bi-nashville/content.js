@@ -1,5 +1,4 @@
 export default {
-    id: "power-bi-nashville",
 
     overview: {
         eyebrow: "Project Overview",

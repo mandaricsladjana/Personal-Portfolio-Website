@@ -26,7 +26,7 @@ import {
     LineChart,
     Braces,
 } from "lucide-react";
-import { projects } from "@/data/projects";
+import { getAdjacentProjects } from "./adjacentProjects";
 
 /*
 |--------------------------------------------------------------------------
@@ -65,31 +65,11 @@ import { projects } from "@/data/projects";
 |--------------------------------------------------------------------------
 */
 
-const NashvilleProjectDetails = ({ project, details }) => {
+const NashvilleLayout = ({ project, details }) => {
     const overview = details?.overview || {};
     const sections = details?.sections || [];
 
-    const currentProjectIndex = projects.findIndex(
-        (item) =>
-            item.id === project?.id ||
-            item.slug === project?.slug ||
-            item.title === project?.title
-    );
-
-    const previousProject =
-        currentProjectIndex >= 0 && projects.length > 1
-            ? projects[
-                  (currentProjectIndex - 1 + projects.length) %
-                      projects.length
-              ]
-            : null;
-
-    const nextProject =
-        currentProjectIndex >= 0 && projects.length > 1
-            ? projects[
-                  (currentProjectIndex + 1) % projects.length
-              ]
-            : null;
+    const { previousProject, nextProject } = getAdjacentProjects(project?.id);
 
     /*
     |--------------------------------------------------------------------------
@@ -691,7 +671,7 @@ const NashvilleProjectDetails = ({ project, details }) => {
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
 
                         <Link
-                            to="/projects"
+                            to="/pages"
                             className="group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-black transition hover:bg-purple-200"
                         >
                             View All Projects
@@ -1826,4 +1806,4 @@ const TechPill = ({ text }) => (
     </span>
 );
 
-export default NashvilleProjectDetails;
+export default NashvilleLayout;

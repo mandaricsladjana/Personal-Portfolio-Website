@@ -22,7 +22,7 @@ import {
     Lightbulb,
     Target,
 } from "lucide-react";
-import { projects } from "@/data/projects";
+import { getAdjacentProjects } from "./adjacentProjects";
 
 /*
 |--------------------------------------------------------------------------
@@ -30,7 +30,7 @@ import { projects } from "@/data/projects";
 |--------------------------------------------------------------------------
 */
 
-const CloudProjectDetails = ({ project, details }) => {
+const CloudLayout = ({ project, details }) => {
     const [watermarkTheme, setWatermarkTheme] = useState("light");
     const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -124,27 +124,7 @@ const CloudProjectDetails = ({ project, details }) => {
     |--------------------------------------------------------------------------
     */
 
-    const currentProjectIndex = projects.findIndex(
-        (item) =>
-            item.id === project?.id ||
-            item.slug === project?.slug ||
-            item.title === project?.title
-    );
-
-    const previousProject =
-        currentProjectIndex >= 0 && projects.length > 1
-            ? projects[
-                (currentProjectIndex - 1 + projects.length) %
-                    projects.length
-              ]
-            : null;
-
-    const nextProject =
-        currentProjectIndex >= 0 && projects.length > 1
-            ? projects[
-                (currentProjectIndex + 1) % projects.length
-              ]
-            : null;
+    const { previousProject, nextProject } = getAdjacentProjects(project?.id);
 
     return (
         <main
@@ -623,4 +603,4 @@ const CloudProjectDetails = ({ project, details }) => {
     );
 };
 
-export default CloudProjectDetails;
+export default CloudLayout;

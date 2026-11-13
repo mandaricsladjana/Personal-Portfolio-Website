@@ -1,5 +1,4 @@
 export default {
-    id: "azure-nashville",
 
     overview: {
         eyebrow: "Cloud Data Engineering",

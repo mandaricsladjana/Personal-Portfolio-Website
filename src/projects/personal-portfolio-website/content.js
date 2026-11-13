@@ -1,5 +1,4 @@
 const personalPortfolioWebsite = {
-    id: "personal-portfolio-website",
 
     overview: {
         eyebrow: "Project Overview",

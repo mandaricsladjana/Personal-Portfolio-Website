@@ -63,9 +63,9 @@ const AllProjects = lazy(() =>
     }))
 );
 
-const ProjectDetails = lazy(() =>
-    import("@/projects/ProjectDetails").then((module) => ({
-        default: module.ProjectDetails,
+const ProjectPage = lazy(() =>
+    import("@/projects/ProjectPage").then((module) => ({
+        default: module.ProjectPage,
     }))
 );
 
@@ -347,7 +347,7 @@ function App() {
 
                         <Route
                             path="/projects/:projectId"
-                            element={<ProjectDetails />}
+                            element={<ProjectPage />}
                         />
                     </Routes>
                 </Suspense>

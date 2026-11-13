@@ -1,5 +1,4 @@
 const shopFloorDataCollectionSystem = {
-    id: "shop-floor-data-collecting-system",
 
     overview: {
         eyebrow: "Project Overview",
