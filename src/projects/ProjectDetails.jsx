@@ -3,7 +3,7 @@ import { lazy, Suspense, useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
-import { projects } from "@/projects/projectdetailslist";
+import { projects } from "@/data/projects";
 import { loadProjectDetails } from "@/projects";
 
 const PersonalPortfolioProject = lazy(

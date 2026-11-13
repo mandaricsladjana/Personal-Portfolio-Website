@@ -22,7 +22,7 @@ import {
     Lightbulb,
     Target,
 } from "lucide-react";
-import { projects } from "../projectdetailslist";
+import { projects } from "@/data/projects";
 
 /*
 |--------------------------------------------------------------------------

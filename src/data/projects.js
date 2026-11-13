@@ -1,6 +1,7 @@
 export const projects = [
     {
         id: "sql-cleaning-nashville",
+        featured: true,
         title: "Building a SQL Cleaning & Preparation Layer for Power BI",
         year: "2026",
         description:
@@ -16,6 +17,7 @@ export const projects = [
 
     {
         id: "power-bi-nashville",
+        featured: true,
         title: "Real Estate Data Quality Power BI Visualization",
         year: "2026",
         description:
@@ -31,6 +33,7 @@ export const projects = [
 
     {
         id: "azure-nashville",
+        featured: true,
         title: "From Excel to Power BI: Creating an Automated Data Pipeline Using Azure",
         year: "2026",
         description:
@@ -52,6 +55,7 @@ export const projects = [
 
     {
         id: "personal-portfolio-website",
+        featured: true,
         title: "My First Portfolio Website",
         year: "2026",
         description:

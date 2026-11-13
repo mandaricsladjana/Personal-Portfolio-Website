@@ -26,7 +26,7 @@ import {
     LineChart,
     Braces,
 } from "lucide-react";
-import { projects } from "../projectdetailslist";
+import { projects } from "@/data/projects";
 
 /*
 |--------------------------------------------------------------------------

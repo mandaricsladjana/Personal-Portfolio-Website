@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { projects } from "@/projects/projectdetailslist";
+import { projects } from "@/data/projects";
 
 export const Projects = () => {
     const [isInView, setIsInView] = useState(false);
@@ -70,7 +70,7 @@ export const Projects = () => {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
-                        {projects.slice(0, 4).map((project, index) => (
+                        {projects.filter((project) => project.featured).map((project, index) => (
                             <article
                                 key={project.id || index}
                                 className={`

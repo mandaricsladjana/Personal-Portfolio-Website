@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-import { projects } from "@/projects/projectdetailslist";
+import { projects } from "@/data/projects";
 
 const filters = [
     "All",
