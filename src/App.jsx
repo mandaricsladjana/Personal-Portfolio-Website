@@ -1,3 +1,4 @@
+
 import { lazy, Suspense, useEffect, useState } from "react";
 
 import { Navbar } from "@/layout/Navbar";
@@ -18,20 +19,33 @@ import { HashRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import { ScrollRevealPageElements } from "@/components/ScrollRevealPageElements";
 
-import { AllProjects } from "@/pages/AllProjects";
-import { ProjectDetails } from "@/projects/ProjectDetails";
-
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 const ExperienceAds = lazy(() => import("@/pages/ExperienceAds"));
+
 const ExperienceQualityEngineer = lazy(
     () => import("@/pages/ExperienceQualityEngineer")
 );
+
 const ExperienceLogistics = lazy(
     () => import("@/pages/ExperienceLogistics")
 );
+
 const ExperienceAnalytics = lazy(
     () => import("@/pages/ExperienceAnalytics")
+);
+
+// Load project pages only when visitors open those routes
+const AllProjects = lazy(() =>
+    import("@/pages/AllProjects").then((module) => ({
+        default: module.AllProjects,
+    }))
+);
+
+const ProjectDetails = lazy(() =>
+    import("@/projects/ProjectDetails").then((module) => ({
+        default: module.ProjectDetails,
+    }))
 );
 
 function PageScrollArrow() {
@@ -127,6 +141,7 @@ function PageScrollArrow() {
 
 function App() {
     const [isResourcesOpen, setIsResourcesOpen] = useState(false);
+
     const [hasResourcesBeenTriggered, setHasResourcesBeenTriggered] =
         useState(false);
 
@@ -194,111 +209,117 @@ function App() {
 
                 <Navbar />
 
-                <Routes>
-                    <Route
-                        path="/"
-                        element={
-                            <main className="page-enter">
-                                <Landing />
+                <Suspense
+                    fallback={
+                        <div className="min-h-screen bg-[#09050D]" />
+                    }
+                >
+                    <Routes>
+                        <Route
+                            path="/"
+                            element={
+                                <main className="page-enter">
+                                    <Landing />
 
+                                    <ScrollRevealPageElements>
+                                        <Hero />
+                                    </ScrollRevealPageElements>
+
+                                    <ScrollRevealPageElements>
+                                        <Projects />
+                                    </ScrollRevealPageElements>
+
+                                    <ScrollRevealPageElements>
+                                        <Services />
+                                    </ScrollRevealPageElements>
+
+                                    <ScrollRevealPageElements>
+                                        <Skills />
+                                    </ScrollRevealPageElements>
+
+                                    <ScrollRevealPageElements>
+                                        <Experience />
+                                    </ScrollRevealPageElements>
+
+                                    <ScrollRevealPageElements>
+                                        <About />
+                                    </ScrollRevealPageElements>
+
+                                    <Resources
+                                        isOpen={isResourcesOpen}
+                                        onClose={() =>
+                                            setIsResourcesOpen(false)
+                                        }
+                                        onOpen={() =>
+                                            setIsResourcesOpen(true)
+                                        }
+                                        hasBeenTriggered={
+                                            hasResourcesBeenTriggered
+                                        }
+                                    />
+
+                                    <ScrollRevealPageElements>
+                                        <Learning />
+                                    </ScrollRevealPageElements>
+
+                                    <ScrollRevealPageElements>
+                                        <Contact />
+                                    </ScrollRevealPageElements>
+                                </main>
+                            }
+                        />
+
+                        <Route
+                            path="/experience/ads"
+                            element={
                                 <ScrollRevealPageElements>
-                                    <Hero />
+                                    <ExperienceAds />
                                 </ScrollRevealPageElements>
+                            }
+                        />
 
+                        <Route
+                            path="/experience/quality-engineer"
+                            element={
                                 <ScrollRevealPageElements>
-                                    <Projects />
+                                    <ExperienceQualityEngineer />
                                 </ScrollRevealPageElements>
+                            }
+                        />
 
+                        <Route
+                            path="/experience/logistics"
+                            element={
                                 <ScrollRevealPageElements>
-                                    <Services />
+                                    <ExperienceLogistics />
                                 </ScrollRevealPageElements>
+                            }
+                        />
 
+                        <Route
+                            path="/experience/data-analytics"
+                            element={
                                 <ScrollRevealPageElements>
-                                    <Skills />
+                                    <ExperienceAnalytics />
                                 </ScrollRevealPageElements>
+                            }
+                        />
 
+                        <Route
+                            path="/pages"
+                            element={
                                 <ScrollRevealPageElements>
-                                    <Experience />
+                                    <AllProjects />
                                 </ScrollRevealPageElements>
+                            }
+                        />
 
-                                <ScrollRevealPageElements>
-                                    <About />
-                                </ScrollRevealPageElements>
-
-                                <Resources
-                                    isOpen={isResourcesOpen}
-                                    onClose={() =>
-                                        setIsResourcesOpen(false)
-                                    }
-                                    onOpen={() =>
-                                        setIsResourcesOpen(true)
-                                    }
-                                    hasBeenTriggered={
-                                        hasResourcesBeenTriggered
-                                    }
-                                />
-
-                                <ScrollRevealPageElements>
-                                    <Learning />
-                                </ScrollRevealPageElements>
-
-                                <ScrollRevealPageElements>
-                                    <Contact />
-                                </ScrollRevealPageElements>
-                            </main>
-                        }
-                    />
-
-                    <Route
-                        path="/experience/ads"
-                        element={
-                            <ScrollRevealPageElements>
-                                <ExperienceAds />
-                            </ScrollRevealPageElements>
-                        }
-                    />
-
-                    <Route
-                        path="/experience/quality-engineer"
-                        element={
-                            <ScrollRevealPageElements>
-                                <ExperienceQualityEngineer />
-                            </ScrollRevealPageElements>
-                        }
-                    />
-
-                    <Route
-                        path="/experience/logistics"
-                        element={
-                            <ScrollRevealPageElements>
-                                <ExperienceLogistics />
-                            </ScrollRevealPageElements>
-                        }
-                    />
-
-                    <Route
-                        path="/experience/data-analytics"
-                        element={
-                            <ScrollRevealPageElements>
-                                <ExperienceAnalytics />
-                            </ScrollRevealPageElements>
-                        }
-                    />
-
-                    <Route
-                        path="/pages"
-                        element={
-                            <ScrollRevealPageElements>
-                                <AllProjects />
-                            </ScrollRevealPageElements>
-                        }
-                    />
-
-                   <Route
-    path="/projects/:projectId"
-    element={<ProjectDetails />}
-/>
-                </Routes>
+                        <Route
+                            path="/projects/:projectId"
+                            element={<ProjectDetails />}
+                        />
+                    </Routes>
+                </Suspense>
 
                 <Footer />
 

@@ -383,11 +383,11 @@ export const About = () => {
                             className="lg:col-start-9 lg:col-span-4 lg:row-start-1 lg:row-span-2 min-h-[280px] lg:min-h-[392px] relative overflow-hidden rounded-2xl bg-[#5014A6] border border-purple-300/30 group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_45px_rgba(88,28,135,0.3)]"
                         >
 
-                            <img
-                                src="/ProfilePhotos/pinterest.jpg"
+                          * / <img
+                                src="/ProfilePhotos/pinterest.png"
                                 alt="Creative Pinterest projects"
                                 className="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:opacity-35 transition-opacity duration-500"
-                            />
+                            /> 
 
                             <div className="absolute inset-0 bg-gradient-to-br from-[#32105F]/95 via-[#5014A6]/90 to-[#170925]/95" />
 

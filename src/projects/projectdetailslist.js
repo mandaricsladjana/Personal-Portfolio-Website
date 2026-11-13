@@ -20,7 +20,7 @@ export const projects = [
         year: "2026",
         description:
             "A hands-on look at dynamic KPIs, interactive filters, custom navigation buttons, dynamic titles, selected-record previews, detailed tables, and city-level data quality analysis for the real estate dataset.",
-        video: "/ProfilePhotos/ZAVRSEN.mp4",
+        image: "/ProfilePhotos/nashville-dashboard.png",
         tags: ["SQL Management Studio", "Power BI"],
         category: ["Data Analytics", "Business Intelligence", "SQL"],
         link: "https://medium.com/p/0eb32dbc058c/edit",

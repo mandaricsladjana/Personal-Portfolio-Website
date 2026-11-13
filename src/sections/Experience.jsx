@@ -536,8 +536,10 @@ useEffect(() => {
                             onHoverChange={(hovering) =>
                               setHoveredIndex(hovering ? idx : null)
                             }
-                            onClick={() => setSelectedExperience(row.left)}
-                          />
+onClick={() =>
+    row.left.id === "quality-engineer" &&
+    setSelectedExperience(row.left)
+}                          />
                         )}
                       </div>
 
@@ -548,8 +550,10 @@ useEffect(() => {
                             onHoverChange={(hovering) =>
                               setHoveredIndex(hovering ? idx : null)
                             }
-                            onClick={() => setSelectedExperience(row.right)}
-                          />
+onClick={() =>
+    row.right.id === "quality-engineer" &&
+    setSelectedExperience(row.right)
+}                          />
                         )}
                       </div>
                     </div>
@@ -1031,7 +1035,7 @@ const ContinentalMagazine = ({ exp, achievements }) => {
 
                 {/* VIEW TRACKED TASKS LIST */}
                 <a
-                  href="YOUR_NOTION_PAGE_URL"
+                  href="https://sheer-toy-588.notion.site/Quality-Data-Work-Log-2025-ad9108b3e7c583338f5881c3280bba4c?pvs=74"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-full border border-purple-300/30 bg-purple-500/[0.08] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-purple-100 transition-all duration-300 hover:border-purple-300/60 hover:bg-purple-500/20 hover:text-white sm:text-[11px]"

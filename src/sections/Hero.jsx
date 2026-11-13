@@ -614,13 +614,13 @@ export const Hero = () => {
                                 </a>
 
                                 <a
-                                    href="/CV/Sladjana-Mandaric-CV.pdf"
-                                    download
-                                    className="flex flex-1 items-center justify-center gap-2 rounded-full bg-purple-600 px-5 py-3 font-semibold text-white transition-all duration-300 hover:bg-purple-500 hover:scale-105 shadow-lg cursor-pointer"
-                                >
-                                    <Download size={18} />
-                                    Download
-                                </a>
+    href="/CV-QE_Sladjana_Mandaric.pdf"
+    download="CV-QE_Sladjana_Mandaric.pdf"
+    className="flex flex-1 items-center justify-center gap-2 rounded-full bg-purple-600 px-5 py-3 font-semibold text-white transition-all duration-300 hover:bg-purple-500 hover:scale-105 shadow-lg cursor-pointer"
+>
+    <Download size={18} />
+    Download
+</a>
                             </div>
                         </div>
                     </div>
