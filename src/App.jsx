@@ -4,14 +4,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Navbar } from "@/layout/Navbar";
 import { Landing } from "@/sections/Landing";
 import { Hero } from "@/sections/Hero";
-import { About } from "@/sections/About";
-import { Projects } from "@/sections/Projects";
-import { Experience } from "@/sections/Experience";
-import { Skills } from "@/sections/Skills";
-import { Learning } from "@/sections/Learning";
-import { Services } from "@/sections/Services";
-import { Resources } from "@/sections/Resources";
-import { Contact } from "@/sections/Contact";
 import { Footer } from "@/layout/Footer";
 
 import { HashRouter, Routes, Route } from "react-router-dom";
@@ -20,6 +12,35 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { ScrollRevealPageElements } from "@/components/ScrollRevealPageElements";
 
 import { ArrowDown, ArrowUp } from "lucide-react";
+
+// Home sections below the first screen live in their own chunks so the
+// first screen can render sooner. The download starts as soon as this
+// module runs (not when the section is scrolled to), so the sections are
+// ready by the time anyone scrolls or the navbar jumps to one of them.
+const lazyNamed = (loader, name) => {
+    const modulePromise = loader();
+
+    return lazy(() =>
+        modulePromise.then((module) => ({
+            default: module[name],
+        }))
+    );
+};
+
+const Projects = lazyNamed(() => import("@/sections/Projects"), "Projects");
+const Services = lazyNamed(() => import("@/sections/Services"), "Services");
+const Skills = lazyNamed(() => import("@/sections/Skills"), "Skills");
+const Experience = lazyNamed(
+    () => import("@/sections/Experience"),
+    "Experience"
+);
+const About = lazyNamed(() => import("@/sections/About"), "About");
+const Resources = lazyNamed(
+    () => import("@/sections/Resources"),
+    "Resources"
+);
+const Learning = lazyNamed(() => import("@/sections/Learning"), "Learning");
+const Contact = lazyNamed(() => import("@/sections/Contact"), "Contact");
 
 const ExperienceAds = lazy(() => import("@/pages/ExperienceAds"));
 
@@ -225,6 +246,15 @@ function App() {
                                         <Hero />
                                     </ScrollRevealPageElements>
 
+                                    {/* One boundary for all lazy sections, so they appear together and in order */}
+                                    <Suspense
+                                        fallback={
+                                            <div
+                                                aria-hidden="true"
+                                                className="min-h-screen"
+                                            />
+                                        }
+                                    >
                                     <ScrollRevealPageElements>
                                         <Projects />
                                     </ScrollRevealPageElements>
@@ -265,6 +295,7 @@ function App() {
                                     <ScrollRevealPageElements>
                                         <Contact />
                                     </ScrollRevealPageElements>
+                                    </Suspense>
                                 </main>
                             }
                         />
