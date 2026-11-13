@@ -29,6 +29,7 @@ import {
     Download,
 } from "lucide-react";
 import { FaMicrosoft } from "react-icons/fa";
+import { rafThrottle } from "@/utils/rafThrottle";
 
 export default function ExperienceQualityEngineer() {
     const [openTask, setOpenTask] = useState(null);
@@ -118,20 +119,30 @@ export default function ExperienceQualityEngineer() {
 
         handleScroll();
 
-        window.addEventListener("scroll", handleScroll, {
+        // These handlers read layout (getBoundingClientRect), so run each
+        // at most once per frame instead of on every event.
+        const onScroll = rafThrottle(handleScroll);
+        const onMouseMove = rafThrottle(handleMouseMove);
+        const onResize = rafThrottle(handleResize);
+
+        window.addEventListener("scroll", onScroll, {
             passive: true,
         });
 
-        window.addEventListener("mousemove", handleMouseMove, {
+        window.addEventListener("mousemove", onMouseMove, {
             passive: true,
         });
 
-        window.addEventListener("resize", handleResize);
+        window.addEventListener("resize", onResize);
 
         return () => {
-            window.removeEventListener("scroll", handleScroll);
-            window.removeEventListener("mousemove", handleMouseMove);
-            window.removeEventListener("resize", handleResize);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("mousemove", onMouseMove);
+            window.removeEventListener("resize", onResize);
+
+            onScroll.cancel();
+            onMouseMove.cancel();
+            onResize.cancel();
 
             header.style.transform = originalTransform;
             header.style.opacity = originalOpacity;

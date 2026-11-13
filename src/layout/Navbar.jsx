@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Menu, X } from "lucide-react";
+import { rafThrottle } from "../utils/rafThrottle";
 
 const Navlinks = [
     { href: "home", title: "Home" },
@@ -24,14 +25,15 @@ export const Navbar = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        const handleResize = () => {
+        const handleResize = rafThrottle(() => {
             setWindowWidth(window.innerWidth);
-        };
+        });
 
         window.addEventListener("resize", handleResize);
 
         return () => {
             window.removeEventListener("resize", handleResize);
+            handleResize.cancel();
         };
     }, []);
 
@@ -60,17 +62,20 @@ export const Navbar = () => {
 
         handleScroll();
 
-        window.addEventListener("scroll", handleScroll, {
+        const onScroll = rafThrottle(handleScroll);
+
+        window.addEventListener("scroll", onScroll, {
             passive: true,
         });
 
         return () => {
-            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("scroll", onScroll);
+            onScroll.cancel();
         };
     }, [location.pathname]);
 
     useEffect(() => {
-        const handleMouseMove = (event) => {
+        const handleMouseMove = rafThrottle((event) => {
             const scrollThreshold = window.innerHeight * 0.5;
 
             if (window.scrollY <= scrollThreshold) {
@@ -79,12 +84,15 @@ export const Navbar = () => {
             }
 
             setIsTopHovered(event.clientY <= 80);
-        };
+        });
 
-        window.addEventListener("mousemove", handleMouseMove);
+        window.addEventListener("mousemove", handleMouseMove, {
+            passive: true,
+        });
 
         return () => {
             window.removeEventListener("mousemove", handleMouseMove);
+            handleMouseMove.cancel();
         };
     }, [location.pathname]);
 

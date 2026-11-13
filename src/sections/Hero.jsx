@@ -12,6 +12,44 @@ import {
 import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
 import { DataParticles } from "../components/DataParticles";
 
+const mindsetText = [
+    "I believe meaningful results begin with the way we approach a problem.",
+    "My work across quality engineering, data analytics, digital advertising, and web development is connected by a common mindset: think critically, understand the underlying factors, recognize opportunities, and build solutions with purpose.",
+    "I combine structured problem-solving with analytical thinking and creative execution to move beyond completing tasks toward understanding why things happen, what can be improved, and how to create measurable value.",
+];
+
+// Defined outside Hero so React keeps the same component between renders
+// instead of recreating (and remounting) it every time Hero re-renders.
+const MindsetContent = ({ mobile = false }) => (
+    <>
+        <div
+            className={`mb-${mobile ? "2" : "3"} flex items-center gap-2 pr-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-purple-200/70`}
+        >
+            <Sparkles size={13} className="text-purple-300" />
+        </div>
+
+        <h3
+            className={`mb-3 ${mobile ? "text-base" : "text-lg"} font-semibold leading-snug text-white`}
+        >
+            Different disciplines.{" "}
+            <span className="text-purple-300">One mindset.</span>
+        </h3>
+
+        <div className="space-y-3 text-xs leading-relaxed text-white/75">
+            {mindsetText.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+            ))}
+        </div>
+
+        <div className="mt-4 h-px w-full bg-gradient-to-r from-purple-400/50 via-fuchsia-400/20 to-transparent" />
+
+        <p className="mt-3 text-xs italic leading-relaxed text-purple-200/80">
+            Different challenges require different tools. What remains
+            consistent is my approach to solving them.
+        </p>
+    </>
+);
+
 export const Hero = () => {
     const [isCvPopupOpen, setIsCvPopupOpen] = useState(false);
     const [isRibbonInView, setIsRibbonInView] = useState(false);
@@ -152,12 +190,6 @@ export const Hero = () => {
         },
     ];
 
-    const mindsetText = [
-        "I believe meaningful results begin with the way we approach a problem.",
-        "My work across quality engineering, data analytics, digital advertising, and web development is connected by a common mindset: think critically, understand the underlying factors, recognize opportunities, and build solutions with purpose.",
-        "I combine structured problem-solving with analytical thinking and creative execution to move beyond completing tasks toward understanding why things happen, what can be improved, and how to create measurable value.",
-    ];
-
     const socialLinks = [
         {
             name: "GitHub",
@@ -175,36 +207,6 @@ export const Hero = () => {
             href: "https://medium.com/@mandaricsladjana",
         },
     ];
-
-    const MindsetContent = ({ mobile = false }) => (
-        <>
-            <div
-                className={`mb-${mobile ? "2" : "3"} flex items-center gap-2 pr-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-purple-200/70`}
-            >
-                <Sparkles size={13} className="text-purple-300" />
-            </div>
-
-            <h3
-                className={`mb-3 ${mobile ? "text-base" : "text-lg"} font-semibold leading-snug text-white`}
-            >
-                Different disciplines.{" "}
-                <span className="text-purple-300">One mindset.</span>
-            </h3>
-
-            <div className="space-y-3 text-xs leading-relaxed text-white/75">
-                {mindsetText.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                ))}
-            </div>
-
-            <div className="mt-4 h-px w-full bg-gradient-to-r from-purple-400/50 via-fuchsia-400/20 to-transparent" />
-
-            <p className="mt-3 text-xs italic leading-relaxed text-purple-200/80">
-                Different challenges require different tools. What remains
-                consistent is my approach to solving them.
-            </p>
-        </>
-    );
 
     return (
         <>
