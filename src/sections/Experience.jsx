@@ -24,8 +24,8 @@ import {
 
 const CONTINENTAL_ASSETS = {
   logo: "/ProfilePhotos/Continental_transparent.png",
-  shopfloor: "/ProfilePhotos/ContiShopfloor.jpg",
-  plant: "/ProfilePhotos/ContiPlant.jpg",
+  shopfloor: "/ProfilePhotos/ContiShopfloor.webp",
+  plant: "/ProfilePhotos/ContiPlant.webp",
 };
 
 const experience = [
@@ -927,6 +927,8 @@ const ContinentalMagazine = ({ exp, achievements }) => {
           className="pointer-events-none absolute inset-0 flex items-start justify-center overflow-hidden"
         >
           <img
+            loading="lazy"
+            decoding="async"
             src="/ProfilePhotos/continental_transparent.png"
             alt=""
             className="absolute -right-8 top-0 w-[75%] max-w-[850px] object-contain opacity-[0.09] sm:-right-4 sm:top-[-3rem] sm:w-[68%] lg:right-0 lg:top-[-5rem] lg:w-[62%]"
@@ -948,6 +950,8 @@ const ContinentalMagazine = ({ exp, achievements }) => {
           <div className="max-w-4xl pt-2 sm:pt-5">
             <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-purple-300/25 bg-purple-950/40 px-3.5 py-1.5 backdrop-blur-md">
               <img
+                loading="lazy"
+                decoding="async"
                 src="/ProfilePhotos/Continental_transparent.png"
                 alt="Continental"
                 className="h-4 w-4 object-contain opacity-80"
@@ -1055,6 +1059,8 @@ const ContinentalMagazine = ({ exp, achievements }) => {
 
               <div className="relative aspect-[5/4] overflow-hidden border border-purple-300/20 bg-[#151020] shadow-[0_25px_70px_rgba(0,0,0,0.4)]">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={CONTINENTAL_ASSETS.shopfloor}
                   alt="Continental production shop floor"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -1093,6 +1099,8 @@ const ContinentalMagazine = ({ exp, achievements }) => {
         <div className="relative -mx-4 overflow-hidden border-y border-purple-300/25 bg-[#151020] shadow-[0_30px_90px_rgba(0,0,0,0.6)] sm:-mx-6 lg:-mx-12">
           <div className="relative h-[320px] w-full sm:h-[420px] lg:h-[480px]">
             <img
+              loading="lazy"
+              decoding="async"
               src={CONTINENTAL_ASSETS.plant}
               alt="Continental plant and manufacturing environment"
               className="h-full w-full object-cover object-center transition-transform duration-1000 hover:scale-[1.02]"

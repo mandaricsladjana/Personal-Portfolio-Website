@@ -384,7 +384,9 @@ export const About = () => {
                         >
 
                           * / <img
-                                src="/ProfilePhotos/pinterest.png"
+                                loading="lazy"
+                                decoding="async"
+                                src="/ProfilePhotos/pinterest.webp"
                                 alt="Creative Pinterest projects"
                                 className="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:opacity-35 transition-opacity duration-500"
                             /> 

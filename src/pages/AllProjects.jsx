@@ -249,6 +249,8 @@ export const AllProjects = () => {
                                             />
                                         ) : (
                                             <img
+                                                loading="lazy"
+                                                decoding="async"
                                                 src={project.image}
                                                 alt={project.title}
                                                 className="

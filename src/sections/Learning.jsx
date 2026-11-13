@@ -10,7 +10,7 @@ export const Learning = () => {
             category: "Data Analytics · Business Intelligence · SQL · Data Visualization",
             year: "2026",
             reference: "A10NUKA4RN5M",
-            diplomaImage: "/ProfilePhotos/GoogleProf.png",
+            diplomaImage: "/ProfilePhotos/GoogleProf.webp",
             link: "https://www.coursera.org/account/accomplishments/specialization/A10NUKA4RN5M",
             linkText: "View Diploma",
         },
@@ -20,7 +20,7 @@ export const Learning = () => {
             category: "Data Analytics · Microsooft Office",
             year: "2019",
             reference: "MSITA2019784392",
-            diplomaImage: "/ProfilePhotos/ExcelDiploma.jpg",
+            diplomaImage: "/ProfilePhotos/ExcelDiploma.webp",
             link: "",
             linkText: "View Diploma",
         },
@@ -30,7 +30,7 @@ export const Learning = () => {
             category: "Digital Marketing",
             year: "2026",
             reference: "173775934",
-            diplomaImage: "/ProfilePhotos/AdsDiploma.PNG",
+            diplomaImage: "/ProfilePhotos/AdsDiploma.webp",
             link: "https://skillshop.credential.net/e976a9af-b7a0-465b-b478-2c507e99d48d#acc.eWr3mj0u",
             linkText: "View Diploma",
         },
@@ -40,7 +40,7 @@ export const Learning = () => {
             category: "English Language · C1 Advanced",
             reference: "Certificate Number: 15AEA0010027",
             year: "2015",
-            diplomaImage: "/ProfilePhotos/EngFCEproba.jpeg",
+            diplomaImage: "/ProfilePhotos/EngFCEproba.webp",
             link: "",
             linkText: "View Diploma",
         },
@@ -339,6 +339,8 @@ export const Learning = () => {
                                                             className="block cursor-zoom-in"
                                                         >
                                                             <img
+                                                                loading="lazy"
+                                                                decoding="async"
                                                                 src={certificate.diplomaImage}
                                                                 alt={`${certificate.title} diploma`}
                                                                 className="
@@ -676,6 +678,8 @@ export const Learning = () => {
 
                                 <div className="flex items-center gap-5 mb-8 relative z-10">
                                     <img
+                                        loading="lazy"
+                                        decoding="async"
                                         src={creator.image}
                                         alt={creator.name}
                                         className="w-20 h-20 rounded-2xl object-cover border-2 border-purple-500/30 shadow-lg"
@@ -752,6 +756,8 @@ export const Learning = () => {
                                     >
                                         <div className="flex items-center gap-4">
                                             <img
+                                                loading="lazy"
+                                                decoding="async"
                                                 src={c.image}
                                                 alt={c.name}
                                                 className="w-12 h-12 rounded-xl object-cover border border-white/10"

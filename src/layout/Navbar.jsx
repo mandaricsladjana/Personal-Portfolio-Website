@@ -270,7 +270,8 @@ export const Navbar = () => {
                     }}
                 >
                     <img
-                        src="/ProfilePhotos/LogoAlternative.png"
+                        decoding="async"
+                        src="/ProfilePhotos/LogoAlternative.webp"
                         alt="Sladjana Mandaric"
                         className="w-full h-full object-cover"
                     />

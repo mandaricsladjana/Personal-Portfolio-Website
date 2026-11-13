@@ -472,6 +472,7 @@ const NashvilleProjectDetails = ({ project, details }) => {
                                 />
                             ) : (
                                 <img
+                                    decoding="async"
                                     src={project.image}
                                     alt={project.title}
                                     className="block h-auto max-h-[700px] w-full object-cover"

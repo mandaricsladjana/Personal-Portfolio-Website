@@ -66,7 +66,7 @@ const personalPortfolioWebsite = {
                 "What's actually happening behind the interface?",
             text:
                 "The website is a **React application** built with **Vite** and organized around **reusable components**, **shared layouts**, **routed pages** and **structured project data**. The main application controls navigation and page-level behavior, while individual sections are separated into components. Project content is kept separately from the component responsible for rendering it, which makes the system easier to expand as new projects are added.",
-            image: "/ProfilePhotos/portfolio-system-map.jpg"
+            image: "/ProfilePhotos/portfolio-system-map.webp"
 
             },
 
@@ -272,7 +272,7 @@ const details = projectDetails[projectId];`
                 "The design direction was intentionally built around a **purple**, **lilac**, **black** and **white** visual system. I experimented with gradients, glowing elements, rounded containers, typography, spacing, image treatments and subtle animations to create a visual identity that feels more like a digital magazine than a traditional CV website.",
             images: [
                 {
-                    src: "/ProfilePhotos/background7a.jpg",
+                    src: "/ProfilePhotos/background7a.webp",
                     alt: "Portfolio visual background"
                 }
             ]

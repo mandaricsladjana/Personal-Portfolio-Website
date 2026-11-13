@@ -724,7 +724,9 @@ export default function ExperienceQualityEngineer() {
 
                             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-black">
                                 <img
-                                    src="/ProfilePhotos/ContiPlant.jpg"
+                                    loading="lazy"
+                                    decoding="async"
+                                    src="/ProfilePhotos/ContiPlant.webp"
                                     alt="Continental plant in Novi Sad"
                                     className="w-full h-[22rem] md:h-[34rem] lg:h-[40rem] object-cover object-center transition-transform duration-1000 group-hover:scale-[1.025]"
                                 />
@@ -761,7 +763,9 @@ export default function ExperienceQualityEngineer() {
                         <div className="mt-8 grid lg:grid-cols-[1.05fr_0.95fr] gap-8 items-stretch">
                             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d0a14] group min-h-[24rem]">
                                 <img
-                                    src="/ProfilePhotos/ContiShopfloor.jpg"
+                                    loading="lazy"
+                                    decoding="async"
+                                    src="/ProfilePhotos/ContiShopfloor.webp"
                                     alt="Continental shopfloor"
                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-[1.035]"
                                 />

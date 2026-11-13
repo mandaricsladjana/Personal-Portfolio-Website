@@ -483,7 +483,9 @@ export const Hero = () => {
 
                                 <div className="relative">
                                     <img
-                                        src="/ProfilePhotos/profile-picture-vector-edit.png"
+                                        fetchPriority="high"
+                                        decoding="async"
+                                        src="/ProfilePhotos/profile-picture-vector-edit.webp"
                                         alt="Sladjana Mandaric"
                                         className="w-full aspect-4/5 object-cover"
                                         style={{

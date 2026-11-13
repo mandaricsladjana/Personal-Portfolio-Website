@@ -990,6 +990,8 @@ const ArchitectureSection = ({ section, number }) => {
                                 <div className="absolute inset-0 overflow-hidden rounded-3xl border border-none bg-[#08060d] shadow-[0_0_60px_rgba(124,58,237,0.08)]">
 
                                     <img
+                                        loading="lazy"
+                                        decoding="async"
                                         src={section.image}
                                         alt={section.imageAlt || section.title}
                                         className="h-full w-full scale-[1.0] object-contain"

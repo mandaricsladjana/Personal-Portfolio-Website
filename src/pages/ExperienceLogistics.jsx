@@ -487,7 +487,9 @@ export default function ExperienceLogistics() {
                                     <div className="md:col-span-7 group">
                                         <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 h-[20rem] md:h-[27rem]">
                                             <img
-                                                src="/ProfilePhotos/Inventory1.jpg"
+                                                loading="lazy"
+                                                decoding="async"
+                                                src="/ProfilePhotos/Inventory1.webp"
                                                 alt="Automotive parts inventory warehouse"
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                                             />
@@ -512,6 +514,8 @@ export default function ExperienceLogistics() {
                                     <div className="md:col-span-5 group md:mt-12">
                                         <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 h-[17rem] md:h-[23rem]">
                                             <img
+                                                loading="lazy"
+                                                decoding="async"
                                                 src="/ProfilePhotos/Inventory2.jpg"
                                                 alt="Automotive inventory and warehouse operations"
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -537,6 +541,8 @@ export default function ExperienceLogistics() {
                                     <div className="md:col-span-5 group md:-mt-4">
                                         <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 h-[18rem] md:h-[24rem]">
                                             <img
+                                                loading="lazy"
+                                                decoding="async"
                                                 src="/ProfilePhotos/Inventory3.jpg"
                                                 alt="Automotive parts storage and inventory"
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -562,6 +568,8 @@ export default function ExperienceLogistics() {
                                     <div className="md:col-span-7 group md:-mt-12">
                                         <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 h-[20rem] md:h-[27rem]">
                                             <img
+                                                loading="lazy"
+                                                decoding="async"
                                                 src="/ProfilePhotos/Inventory4.jpg"
                                                 alt="Warehouse inventory operations"
                                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

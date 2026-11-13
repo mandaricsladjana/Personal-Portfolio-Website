@@ -5,7 +5,7 @@ export const projects = [
         year: "2026",
         description:
             "Complete analytical process, from importing and understanding raw real estate data, performing data profiling and quality checks, and identifying critical data issues using SQL with a goal to create a consistent and reusable cleaning data layer for Power BI.",
-        image: "/ProfilePhotos/nashville-cover1.png",
+        image: "/ProfilePhotos/nashville-cover1.webp",
         tags: ["SQL Management Studio", "SQL Views"],
         category: ["Data Analytics", "SQL"],
         link: "https://medium.com/p/0eb32dbc058c/edit",
@@ -20,7 +20,7 @@ export const projects = [
         year: "2026",
         description:
             "A hands-on look at dynamic KPIs, interactive filters, custom navigation buttons, dynamic titles, selected-record previews, detailed tables, and city-level data quality analysis for the real estate dataset.",
-        image: "/ProfilePhotos/nashville-dashboard.png",
+        image: "/ProfilePhotos/nashville-dashboard.webp",
         tags: ["SQL Management Studio", "Power BI"],
         category: ["Data Analytics", "Business Intelligence", "SQL"],
         link: "https://medium.com/p/0eb32dbc058c/edit",
@@ -35,7 +35,7 @@ export const projects = [
         year: "2026",
         description:
             "The result was a cloud-based data workflow built on Azure, connecting Real Estate Data in Excel through SQL to a Power BI dashboard with automated refresh — cutting manual update work by roughly 90%.",
-        image: "/ProfilePhotos/nashville-cover3.png",
+        image: "/ProfilePhotos/nashville-cover3.webp",
         tags: [
             "Microsoft Azure",
             "Blob Storage",
@@ -56,7 +56,7 @@ export const projects = [
         year: "2026",
         description:
             "How I built my first personal portfolio website using React, Tailwind CSS and Vite.",
-        image: "/ProfilePhotos/cover4.png",
+        image: "/ProfilePhotos/cover4.webp",
         tags: ["React", "Tailwind CSS", "Vite", "Node.js"],
         category: ["Web Development"],
         link: "https://medium.com/",
@@ -84,7 +84,7 @@ export const projects = [
             "Manufacturing",
             "KPI Analysis"
         ],
-        image: "/ProfilePhotos/cover5.png",
+        image: "/ProfilePhotos/cover5.webp",
         link: "",
         github: "",
         status: "To be started",
@@ -97,7 +97,7 @@ export const projects = [
         year: "2026",
         description:
             "Building a fully functional boutique webshop with a custom CMS, covering the complete e-commerce experience from product browsing and category filtering to product details, shopping cart functionality, checkout flow and content management, with a focus on responsive design, SEO optimization and GA4 integration for tracking user behavior and conversions.",
-        image: "/ProfilePhotos/webshop-cover.jpg",
+        image: "/ProfilePhotos/webshop-cover.webp",
         tags: [
             "Custom CMS",
             "SEO",

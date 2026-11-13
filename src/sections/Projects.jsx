@@ -111,6 +111,8 @@ export const Projects = () => {
                                             />
                                         ) : (
                                             <img
+                                                loading="lazy"
+                                                decoding="async"
                                                 src={project.image}
                                                 alt={project.title}
                                                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
