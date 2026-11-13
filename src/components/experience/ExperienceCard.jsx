@@ -20,7 +20,7 @@ const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 |
 |   normal     period, role, company, description, technologies
 |   expanded   + achievements, key impact, skills, actions
-|   compact    the row partner of an expanded card (md and up only):
+|   compact    the row partner of an expanded card (lg and up only):
 |              description and technologies fold away
 |
 | Hover keeps the original lift / glow styling.
@@ -148,7 +148,7 @@ export const ExperienceCard = ({
         <div
           className={`grid transition-all duration-[600ms] ${EASE} ${
             isCompact
-              ? "grid-rows-[1fr] opacity-100 md:grid-rows-[0fr] md:opacity-0"
+              ? "grid-rows-[1fr] opacity-100 lg:grid-rows-[0fr] lg:opacity-0"
               : "grid-rows-[1fr] opacity-100"
           }`}
         >
@@ -185,7 +185,7 @@ export const ExperienceCard = ({
         aria-hidden={!isExpanded}
       >
         <div className="overflow-hidden">
-          <div className="grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             {achievements.length > 0 && (
               <div>
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-purple-300/70">

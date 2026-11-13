@@ -33,25 +33,30 @@ const buildTimelineRows = (items) => {
 
 /*
 |--------------------------------------------------------------------------
-| ROW WIDTHS (md and up)
+| ROW WIDTHS
 |--------------------------------------------------------------------------
-| The widening effect: the row's two columns animate between these sizes.
-| Below md the timeline is a single column and the open card grows downwards.
+| md and up: two equal columns, as before.
+| lg and up: the widening effect; the row's columns animate to these sizes
+| when one of its cards is open.
+| Below lg there is not enough room to widen, so the open card grows
+| downwards instead (single column on phones, two columns on tablets).
 */
+const TWO_COLUMNS = "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-x-16";
+
 const rowColumns = (row, expandedId) => {
   if (row.left && row.left.id === expandedId) {
     return row.right
-      ? "md:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)] md:gap-x-16"
-      : "md:grid-cols-[minmax(0,1fr)_minmax(0,0fr)] md:gap-x-0";
+      ? `${TWO_COLUMNS} lg:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)]`
+      : `${TWO_COLUMNS} lg:grid-cols-[minmax(0,1fr)_minmax(0,0fr)] lg:gap-x-0`;
   }
 
   if (row.right && row.right.id === expandedId) {
     return row.left
-      ? "md:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] md:gap-x-16"
-      : "md:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] md:gap-x-0";
+      ? `${TWO_COLUMNS} lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)]`
+      : `${TWO_COLUMNS} lg:grid-cols-[minmax(0,0fr)_minmax(0,1fr)] lg:gap-x-0`;
   }
 
-  return "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-x-16";
+  return TWO_COLUMNS;
 };
 
 export const ExperienceTimeline = ({ items, isInView }) => {
@@ -158,7 +163,7 @@ export const ExperienceTimeline = ({ items, isInView }) => {
                       isHovered
                         ? "scale-150 shadow-[0_0_25px_rgba(168,85,247,1)]"
                         : "shadow-[0_0_15px_rgba(168,85,247,0.8)]"
-                    } ${rowIsOpen ? "md:opacity-0" : ""}`}
+                    } ${rowIsOpen ? "lg:opacity-0" : ""}`}
                   >
                     <span className="absolute inset-1 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(168,85,247,1)]" />
 
@@ -168,7 +173,7 @@ export const ExperienceTimeline = ({ items, isInView }) => {
                   </div>
 
                   <div
-                    className={`grid md:gap-y-16 md:transition-[grid-template-columns,column-gap] md:duration-[600ms] ${EASE} ${rowColumns(
+                    className={`grid md:gap-y-16 lg:transition-[grid-template-columns,column-gap] lg:duration-[600ms] ${EASE} ${rowColumns(
                       row,
                       expandedId
                     )}`}
