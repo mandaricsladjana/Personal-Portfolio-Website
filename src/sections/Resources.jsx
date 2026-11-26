@@ -42,6 +42,39 @@ const resources = [
     },
 ];
 
+// "What am I working on?" items. Items with `to` link to their project page.
+const workingOn = [
+    {
+        id: "centralised-kpi-dashboard",
+        title: "Centralised Quality KPI Reporting System",
+        tags: ["Python", "SQL", "Azure", "Power BI"],
+        status: "In progress",
+        to: "/projects/centralised-kpi-dashboard",
+    },
+    {
+        id: "paid-media-dashboard",
+        title: "Meta & Google Ads Performance Dashboard",
+        tags: ["GA4", "GTM", "Looker Studio", "ROAS"],
+        status: "Coming soon",
+    },
+];
+
+const readClosedFlag = () => {
+    try {
+        return sessionStorage.getItem("hasClosedResourcesRibbon") === "true";
+    } catch {
+        return false;
+    }
+};
+
+const saveClosedFlag = () => {
+    try {
+        sessionStorage.setItem("hasClosedResourcesRibbon", "true");
+    } catch {
+        // storage unavailable (private mode): the ribbon may open again next time
+    }
+};
+
 export function Resources() {
     const [isOpen, setIsOpen] = useState(false);
     const [showRibbon, setShowRibbon] = useState(false);
@@ -49,41 +82,55 @@ export function Resources() {
     const hasTriggeredRibbon = useRef(false);
     const location = useLocation();
 
+    // Open the ribbon when the Hero section comes into view (or is already
+    // above the viewport, e.g. after jumping to a lower section).
+    // After a manual close it only shows the "Resources" tab, not the panel.
     useEffect(() => {
-        // Check if user has already closed it in this session
-        const hasClosedBefore = sessionStorage.getItem("hasClosedResourcesRibbon");
-        if (hasClosedBefore) {
-            hasTriggeredRibbon.current = true;
-            return;
-        }
+        let observer;
+        let frame;
+        let attempts = 0;
 
-        const handleScroll = () => {
+        const watchHero = () => {
             if (hasTriggeredRibbon.current) return;
 
-            // Trigger if scrolled past 15% OR if the page is short and already scrolled/loaded
-            if (
-                window.scrollY > window.innerHeight * 0.1 ||
-                document.documentElement.scrollHeight <= window.innerHeight * 1.2
-            ) {
-                hasTriggeredRibbon.current = true;
-                setShowRibbon(true);
-                setIsOpen(true);
+            const hero = document.getElementById("hero");
+
+            if (!hero) {
+                attempts += 1;
+                if (attempts < 300) frame = requestAnimationFrame(watchHero);
+                return;
             }
+
+            observer = new IntersectionObserver(
+                ([entry]) => {
+                    const reached =
+                        entry.isIntersecting || entry.boundingClientRect.top < 0;
+
+                    if (!reached || hasTriggeredRibbon.current) return;
+
+                    hasTriggeredRibbon.current = true;
+                    setShowRibbon(true);
+                    if (!readClosedFlag()) setIsOpen(true);
+                    observer.disconnect();
+                },
+                { threshold: 0.2 }
+            );
+
+            observer.observe(hero);
         };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        
-        // Run immediately on mount to catch cases where user is already scrolled
-        handleScroll();
+        watchHero();
 
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            cancelAnimationFrame(frame);
+            observer?.disconnect();
+        };
     }, [location.pathname]);
 
-    // Handle manual close by user clicking the X button
+    // Manual close: hide the panel but keep the tab on the left edge
     const handleCloseRibbon = () => {
         setIsOpen(false);
-        setShowRibbon(false);
-        sessionStorage.setItem("hasClosedResourcesRibbon", "true");
+        saveClosedFlag();
     };
 
     const handleDownload = () => {
@@ -309,150 +356,117 @@ export function Resources() {
                                         What am I working on?
                                     </h3>
 
-                                    <Link
-                                        to="/projects/glowbyanadu_webshop"
-                                        className="
-                                            group
-                                            mt-3
-                                            flex
-                                            items-center
-                                            gap-3
-                                            rounded-2xl
-                                            border
-                                            border-transparent
-                                            p-2
-                                            transition-all
-                                            duration-300
-                                            hover:-translate-y-0.5
-                                            hover:border-white/[0.08]
-                                            hover:bg-white/[0.03]
-                                        "
-                                    >
-                                        <div
-                                            className="
-                                                flex
-                                                h-8
-                                                w-8
-                                                shrink-0
-                                                items-center
-                                                justify-center
-                                                rounded-xl
-                                                border
-                                                border-white/[0.08]
-                                                bg-white/[0.04]
-                                                text-white/80
-                                            "
-                                        >
-                                            <FaArrowRight size={12} />
-                                        </div>
+                                    <div className="mt-3 space-y-1">
+                                        {workingOn.map((item) => {
+                                            const Wrapper = item.to ? Link : "div";
 
-                                        <div>
-                                            <p
-                                                className="
-                                                    text-[11px]
-                                                    font-medium
-                                                    uppercase
-                                                    tracking-[0.12em]
-                                                    text-white/85
-                                                "
-                                            >
-                                                Building a Fully Functional E-Commerce Boutique Website
-                                            </p>
+                                            return (
+                                                <Wrapper
+                                                    key={item.id}
+                                                    {...(item.to ? { to: item.to } : {})}
+                                                    className={`
+                                                        group
+                                                        flex
+                                                        items-start
+                                                        gap-3
+                                                        rounded-2xl
+                                                        border
+                                                        border-transparent
+                                                        p-2
+                                                        transition-all
+                                                        duration-300
+                                                        ${
+                                                            item.to
+                                                                ? "hover:-translate-y-0.5 hover:border-white/[0.08] hover:bg-white/[0.03]"
+                                                                : ""
+                                                        }
+                                                    `}
+                                                >
+                                                    <div
+                                                        className="
+                                                            mt-0.5
+                                                            flex
+                                                            h-8
+                                                            w-8
+                                                            shrink-0
+                                                            items-center
+                                                            justify-center
+                                                            rounded-xl
+                                                            border
+                                                            border-white/[0.08]
+                                                            bg-white/[0.04]
+                                                            text-white/80
+                                                        "
+                                                    >
+                                                        {item.to ? (
+                                                            <FaArrowRight size={12} />
+                                                        ) : (
+                                                            <FaBullhorn size={11} />
+                                                        )}
+                                                    </div>
 
-                                            <div className="mt-2 flex flex-wrap gap-1">
-                                                <span
-                                                    className="
-                                                        rounded-full
-                                                        border
-                                                        border-white/[0.08]
-                                                        bg-white/[0.04]
-                                                        px-2
-                                                        py-0.5
-                                                        text-[7px]
-                                                        font-normal
-                                                        uppercase
-                                                        tracking-wider
-                                                        text-white/50
-                                                    "
-                                                >
-                                                    UI/UX Design
-                                                </span>
-                                                <span
-                                                    className="
-                                                        rounded-full
-                                                        border
-                                                        border-white/[0.08]
-                                                        bg-white/[0.04]
-                                                        px-2
-                                                        py-0.5
-                                                        text-[7px]
-                                                        font-normal
-                                                        uppercase
-                                                        tracking-wider
-                                                        text-white/50
-                                                    "
-                                                >
-                                                    SEO
-                                                </span>
-                                                <span
-                                                    className="
-                                                        rounded-full
-                                                        border
-                                                        border-white/[0.08]
-                                                        bg-white/[0.04]
-                                                        px-2
-                                                        py-0.5
-                                                        text-[7px]
-                                                        font-normal
-                                                        uppercase
-                                                        tracking-wider
-                                                        text-white/50
-                                                    "
-                                                >
-                                                    GA4
-                                                </span>
-                                                <span
-                                                    className="
-                                                        rounded-full
-                                                        border
-                                                        border-white/[0.08]
-                                                        bg-white/[0.04]
-                                                        px-2
-                                                        py-0.5
-                                                        text-[7px]
-                                                        font-normal
-                                                        uppercase
-                                                        tracking-wider
-                                                        text-white/50
-                                                    "
-                                                >
-                                                    Web Development
-                                                </span>
-                                            </div>
+                                                    <div>
+                                                        <p
+                                                            className="
+                                                                text-[11px]
+                                                                font-medium
+                                                                uppercase
+                                                                tracking-[0.12em]
+                                                                text-white/85
+                                                            "
+                                                        >
+                                                            {item.title}
+                                                        </p>
 
-                                            <div
-                                                className="
-                                                    mt-2.5
-                                                    inline-flex
-                                                    items-center
-                                                    rounded-full
-                                                    border
-                                                    border-white/20
-                                                    bg-white/10
-                                                    px-3
-                                                    py-1
-                                                    text-[9px]
-                                                    font-semibold
-                                                    uppercase
-                                                    tracking-[0.12em]
-                                                    text-white/90
-                                                    backdrop-blur-sm
-                                                "
-                                            >
-                                                Coming Soon
-                                            </div>
-                                        </div>
-                                    </Link>
+                                                        <div className="mt-2 flex flex-wrap gap-1">
+                                                            {item.tags.map((tag) => (
+                                                                <span
+                                                                    key={tag}
+                                                                    className="
+                                                                        rounded-full
+                                                                        border
+                                                                        border-white/[0.08]
+                                                                        bg-white/[0.04]
+                                                                        px-2
+                                                                        py-0.5
+                                                                        text-[7px]
+                                                                        font-normal
+                                                                        uppercase
+                                                                        tracking-wider
+                                                                        text-white/50
+                                                                    "
+                                                                >
+                                                                    {tag}
+                                                                </span>
+                                                            ))}
+                                                        </div>
+
+                                                        <div
+                                                            className="
+                                                                mt-2.5
+                                                                inline-flex
+                                                                items-center
+                                                                rounded-full
+                                                                border
+                                                                border-white/20
+                                                                bg-white/10
+                                                                px-3
+                                                                py-1
+                                                                text-[9px]
+                                                                font-semibold
+                                                                uppercase
+                                                                tracking-[0.12em]
+                                                                text-white/90
+                                                                backdrop-blur-sm
+                                                            "
+                                                        >
+                                                            {item.status}
+                                                        </div>
+                                                    </div>
+                                                </Wrapper>
+                                            );
+                                        })}
+                                    </div>
                                 </section>
 
                                 <div className="my-5 flex items-center gap-3">

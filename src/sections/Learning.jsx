@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { ArrowUpRight, Building2, GraduationCap } from "lucide-react";
+
+import { PerspectivesPreview } from "@/components/perspectives/PerspectivesPreview";
 
 export const Learning = () => {
     const [activeCreator, setActiveCreator] = useState(0);
@@ -178,10 +181,10 @@ export const Learning = () => {
                     text-white
                 "
             >
-                <div className="container mx-auto px-6 relative z-10">
+                <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
 
                     {/* ================= SECTION HEADER ================= */}
-                    <div className="max-w-4xl mb-20">
+                    <div className="mx-auto mb-20 max-w-3xl text-center">
                         <span
                             className="
                                 inline-flex
@@ -192,12 +195,12 @@ export const Learning = () => {
                                 bg-purple-500/10
                                 border
                                 border-purple-500/20
-                                text-sm
+                                text-base
                                 text-purple-400
                                 mb-5
                             "
                         >
-                            Learning & Growth
+                            Learning & Perspectives
                         </span>
 
                         <h2
@@ -219,7 +222,8 @@ export const Learning = () => {
                                 md:text-xl
                                 text-white/60
                                 leading-8
-                                max-w-3xl
+                                max-w-2xl
+                                mx-auto
                             "
                         >
                             I believe growth comes from continuously learning,
@@ -229,445 +233,204 @@ export const Learning = () => {
                         </p>
                     </div>
 
-                    {/* ================= CERTIFICATIONS + CURRENT LEARNING ================= */}
-                    <div className="mb-24">
-                        <div className="grid lg:grid-cols-2 gap-12">
+                    {/* ================= CERTIFICATIONS + CURRENT LEARNING (compact) ================= */}
+                    <div className="mb-20">
+                        <div className="flex flex-col gap-14">
 
                             {/* ================= CERTIFICATIONS ================= */}
                             <div>
-                                <div className="flex items-end justify-between mb-8">
-                                    <div>
-                                        <p className="text-purple-400 text-sm uppercase tracking-widest font-semibold mb-2">
-                                            Credentials
-                                        </p>
-                                        <h3 className="text-3xl md:text-4xl font-bold text-white">
-                                            Certifications
-                                        </h3>
-                                    </div>
-                                    <span className="hidden md:block text-white/30 text-sm">
-                                        Completed
-                                    </span>
+                                <div className="mb-5 text-center">
+                                    <p className="mb-1.5 text-sm font-semibold uppercase tracking-widest text-purple-400">
+                                        Credentials
+                                    </p>
+                                    <h3 className="text-3xl font-bold text-white md:text-4xl">
+                                        Certifications
+                                    </h3>
                                 </div>
 
-                                <div className="grid gap-4">
-                                    {certifications.map((certificate, index) => (
+                                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                                    {certifications.map((certificate) => (
                                         <div
-                                            key={index}
-                                            className="
-                                                group
-                                                rounded-3xl
-                                                p-6
-                                                md:p-7
-                                                border
-                                                border-white/10
-                                                bg-[#100a20]/80
-                                                backdrop-blur-xl
-                                                hover:border-purple-500/40
-                                                hover:bg-purple-500/[0.03]
-                                                transition-all
-                                                duration-300
-                                            "
+                                            key={certificate.title}
+                                            className="group flex flex-col rounded-2xl border border-white/10 bg-[#100a20]/80 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-500/40 hover:bg-purple-500/[0.04]"
                                         >
-                                            <div className="flex items-start justify-between gap-5">
-                                                <div
-                                                    className="
-                                                        relative
-                                                        w-12
-                                                        h-12
-                                                        shrink-0
-                                                        rounded-2xl
-                                                        bg-purple-500/10
-                                                        border
-                                                        border-purple-500/20
-                                                        flex
-                                                        items-center
-                                                        justify-center
-                                                        text-xl
-                                                        cursor-pointer
-                                                    "
-                                                >
-                                                    🎓
-                                                </div>
-
-                                                <span
-                                                    className="
-                                                        text-xs
-                                                        text-white/30
-                                                        font-medium
-                                                    "
-                                                >
-                                                    {certificate.year}
+                                            <div className="flex items-start gap-3">
+                                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-purple-500/20 bg-purple-500/10 text-purple-300">
+                                                    <GraduationCap className="h-4 w-4" />
                                                 </span>
+                                                <div className="min-w-0">
+                                                    <h4 className="text-lg font-bold leading-snug text-white">
+                                                        {certificate.title}
+                                                    </h4>
+                                                    <p className="mt-0.5 text-sm text-white/45">
+                                                        {certificate.provider} · {certificate.year}
+                                                    </p>
+                                                </div>
                                             </div>
+                                            <p className="mt-2 text-xs font-semibold uppercase leading-relaxed tracking-wider text-purple-400/90">
+                                                {certificate.category}
+                                            </p>
+                                            {certificate.reference && (
+                                                <p className="mt-1 text-xs text-white/30">
+                                                    {certificate.reference}
+                                                </p>
+                                            )}
 
-                                            {certificate.diplomaImage && (
-                                                <div
-                                                    className="
-                                                        max-h-0
-                                                        opacity-0
-                                                        overflow-hidden
-                                                        pointer-events-none
-                                                        group-hover:max-h-[600px]
-                                                        group-hover:opacity-100
-                                                        group-hover:pointer-events-auto
-                                                        transition-all
-                                                        duration-500
-                                                        ease-in-out
-                                                    "
-                                                >
-                                                    <div
-                                                        className="
-                                                            mt-5
-                                                            w-full
-                                                            p-2
-                                                            rounded-2xl
-                                                            bg-black/95
-                                                            border
-                                                            border-purple-500/30
-                                                            shadow-2xl
-                                                            shadow-purple-900/30
-                                                        "
-                                                    >
-                                                        <div className="text-[10px] uppercase tracking-widest text-purple-400 font-semibold px-2 py-1.5">
-                                                            Diploma Preview
-                                                        </div>
-
+                                            {(certificate.diplomaImage || certificate.link) && (
+                                                <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-sm font-semibold">
+                                                    {certificate.diplomaImage && (
                                                         <a
                                                             href={certificate.diplomaImage}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="block cursor-zoom-in"
+                                                            className="inline-flex items-center gap-1 text-purple-400 transition-colors hover:text-purple-200"
                                                         >
-                                                            <img
-                                                                loading="lazy"
-                                                                decoding="async"
-                                                                src={certificate.diplomaImage}
-                                                                alt={`${certificate.title} diploma`}
-                                                                className="
-                                                                    w-full
-                                                                    max-h-[520px]
-                                                                    rounded-xl
-                                                                    border
-                                                                    border-white/10
-                                                                    object-contain
-                                                                    hover:border-purple-500/50
-                                                                    transition-all
-                                                                "
-                                                            />
+                                                            Diploma
+                                                            <ArrowUpRight className="h-3.5 w-3.5" />
                                                         </a>
-                                                    </div>
+                                                    )}
+                                                    {certificate.link && (
+                                                        <a
+                                                            href={certificate.link}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="inline-flex items-center gap-1 text-purple-400 transition-colors hover:text-purple-200"
+                                                        >
+                                                            Verify
+                                                            <ArrowUpRight className="h-3.5 w-3.5" />
+                                                        </a>
+                                                    )}
                                                 </div>
                                             )}
-
-                                            <div className="mt-6">
-                                                <span className="text-xs text-purple-400 uppercase tracking-wider font-semibold">
-                                                    {certificate.category}
-                                                </span>
-
-                                                <h4 className="text-lg md:text-xl font-bold text-white mt-2 leading-snug">
-                                                    {certificate.title}
-                                                </h4>
-
-                                                <p className="text-sm text-white/40 mt-2">
-                                                    {certificate.provider}
-                                                </p>
-
-                                                {certificate.reference && (
-                                                    <p className="text-xs text-white/30 mt-3">
-                                                        {certificate.reference}
-                                                    </p>
-                                                )}
-
-                                                {certificate.link && (
-                                                    <a
-                                                        href={certificate.link}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="
-                                                            inline-flex
-                                                            items-center
-                                                            gap-2
-                                                            mt-4
-                                                            text-sm
-                                                            font-semibold
-                                                            text-purple-400
-                                                            hover:text-purple-300
-                                                            transition-colors
-                                                        "
-                                                    >
-                                                        {certificate.linkText}
-                                                        <span>↗</span>
-                                                    </a>
-                                                )}
-                                            </div>
                                         </div>
                                     ))}
                                 </div>
 
                                 {/* ================= INTERNAL PROFESSIONAL TRAINING ================= */}
-                                <div className="mt-8">
-                                    <div className="flex items-end justify-between mb-5">
-                                        <div>
-                                            <p className="text-purple-400 text-sm uppercase tracking-widest font-semibold mb-2">
-                                                Professional Training
-                                            </p>
-                                            <h3 className="text-2xl md:text-3xl font-bold text-white">
-                                                Continental Automotive
-                                            </h3>
-                                        </div>
-                                        <span className="hidden md:block text-white/30 text-sm">
-                                            Internal Training
+                                <div className="mt-3 flex flex-col gap-4 rounded-2xl border border-purple-500/20 bg-[#100a20]/80 p-4 backdrop-blur-xl transition-all duration-300 hover:border-purple-500/40 sm:flex-row sm:items-center">
+                                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-300">
+                                            <Building2 className="h-4 w-4" />
                                         </span>
+                                        <div className="min-w-0">
+                                            <p className="text-lg font-bold text-white">
+                                                Continental Automotive
+                                            </p>
+                                            <p className="mt-0.5 text-sm leading-relaxed text-white/45">
+                                                Internal professional training in quality management, quality tools, SQL and Power BI.
+                                            </p>
+                                        </div>
                                     </div>
 
-                                    <div
-                                        className="
-                                            rounded-[2rem]
-                                            border
-                                            border-purple-500/20
-                                            bg-[#100a20]/80
-                                            backdrop-blur-xl
-                                            p-6
-                                            md:p-7
-                                            relative
-                                            overflow-hidden
-                                            hover:border-purple-500/40
-                                            hover:bg-purple-500/[0.06]
-                                            transition-all
-                                            duration-300
-                                        "
-                                    >
-                                        <div
-                                            className="
-                                                absolute
-                                                -top-16
-                                                -right-16
-                                                w-40
-                                                h-40
-                                                rounded-full
-                                                bg-purple-500/10
-                                                blur-3xl
-                                                pointer-events-none
-                                            "
-                                        />
-
-                                        <div className="relative z-10">
-                                            <div className="flex items-start gap-4">
-                                                <div
-                                                    className="
-                                                        w-12
-                                                        h-12
-                                                        shrink-0
-                                                        rounded-2xl
-                                                        bg-purple-500/10
-                                                        border
-                                                        border-purple-500/20
-                                                        flex
-                                                        items-center
-                                                        justify-center
-                                                        text-xl
-                                                    "
-                                                >
-                                                    🏢
-                                                </div>
-
-                                                <div>
-                                                    <p className="text-sm text-purple-300 font-semibold">
-                                                        Internal Professional Training
-                                                    </p>
-                                                    <p className="text-sm text-white/45 mt-2 leading-6">
-                                                        During my time at Continental Automotive, I completed professional training in quality management, quality tools, SQL and Power BI, strengthening my practical knowledge across quality engineering, data analysis and business intelligence.
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <div className="flex flex-wrap gap-2 mt-6">
-                                                <span className="px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300">
-                                                    QMS Tools
-                                                </span>
-                                                <span className="px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300">
-                                                    Quality Tools
-                                                </span>
-                                                <span className="px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300">
-                                                    SQL
-                                                </span>
-                                                <span className="px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs text-purple-300">
-                                                    Power BI
-                                                </span>
-                                            </div>
-                                        </div>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {["QMS Tools", "Quality Tools", "SQL", "Power BI"].map((item) => (
+                                            <span
+                                                key={item}
+                                                className="rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-1 text-xs text-purple-300"
+                                            >
+                                                {item}
+                                            </span>
+                                        ))}
                                     </div>
                                 </div>
                             </div>
 
                             {/* ================= CURRENTLY LEARNING ================= */}
-                            <div>
-                                <div className="flex items-end justify-between mb-8">
-                                    <div>
-                                        <p className="text-purple-400 text-sm uppercase tracking-widest font-semibold mb-2">
-                                            In Progress
-                                        </p>
-                                        <h3 className="text-3xl md:text-4xl font-bold text-white">
-                                            Currently Learning
-                                        </h3>
-                                    </div>
-                                    <span className="hidden md:block text-white/30 text-sm">
-                                        What's next
-                                    </span>
+                            <div className="flex flex-col">
+                                <div className="mb-5 text-center">
+                                    <p className="mb-1.5 text-sm font-semibold uppercase tracking-widest text-purple-400">
+                                        In Progress
+                                    </p>
+                                    <h3 className="text-3xl font-bold text-white md:text-4xl">
+                                        Currently Learning
+                                    </h3>
                                 </div>
 
-                                <div
-                                    className="
-                                        rounded-[2rem]
-                                        border
-                                        border-white/10
-                                        bg-[#100a20]/80
-                                        backdrop-blur-xl
-                                        overflow-hidden
-                                    "
-                                >
-                                    <div className="p-6 md:p-7 border-b border-white/10">
-                                        <div className="flex items-center gap-3">
-                                            <div
-                                                className="
-                                                    w-3
-                                                    h-3
-                                                    rounded-full
-                                                    bg-purple-500
-                                                    shadow-lg
-                                                    shadow-purple-500/50
-                                                    animate-pulse
-                                                "
-                                            />
-                                            <span className="text-sm text-purple-300 font-semibold">
-                                                Building my next skill set
-                                            </span>
-                                        </div>
-
-                                        <p className="text-sm text-white/40 mt-3 leading-6">
-                                            I am actively expanding my knowledge in
-                                            analytics, business intelligence and
-                                            cloud technologies, with a focus on
-                                            building practical, connected skills.
-                                        </p>
+                                <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#100a20]/80 backdrop-blur-xl">
+                                    <div className="flex items-center gap-2.5 border-b border-white/10 px-4 py-3">
+                                        <span className="h-2 w-2 animate-pulse rounded-full bg-purple-500 shadow-lg shadow-purple-500/50" />
+                                        <span className="text-sm font-semibold text-purple-300">
+                                            Building my next skill set in analytics, BI and cloud
+                                        </span>
                                     </div>
 
-                                    <div className="divide-y divide-white/10">
-                                        {currentCourses.map((course, index) => (
-                                            <div
-                                                key={index}
-                                                className="
-                                                    group
-                                                    relative
-                                                    p-6
-                                                    md:p-7
-                                                    hover:bg-purple-500/[0.025]
-                                                    transition-all
-                                                    duration-300
-                                                "
-                                            >
-                                                <div className="flex items-start justify-between gap-5">
-                                                    <div className="min-w-0">
-                                                        <div className="flex flex-wrap items-center gap-2 mb-3">
-                                                            <span
-                                                                className="
-                                                                    text-[11px]
-                                                                    uppercase
-                                                                    tracking-wider
-                                                                    font-semibold
-                                                                    text-purple-400
-                                                                "
-                                                            >
-                                                                {course.category}
-                                                            </span>
+                                    <ul className="flex flex-1 flex-col divide-y divide-white/10">
+                                        {currentCourses.map((course) => (
+                                            <li key={course.title} className="flex flex-1">
+                                                <a
+                                                    href={course.link || undefined}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="group flex flex-1 items-center gap-3 px-4 py-3.5 transition-colors duration-300 hover:bg-purple-500/[0.05]"
+                                                >
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                                            <p className="text-base font-semibold leading-snug text-white transition-colors group-hover:text-purple-200">
+                                                                {course.title}
+                                                            </p>
                                                         </div>
-
-                                                        <h4 className="text-lg md:text-xl font-bold text-white leading-snug">
-                                                            {course.title}
-                                                        </h4>
-
-                                                        <p className="text-sm text-white/40 mt-1.5">
+                                                        <p className="mt-0.5 text-sm text-white/40">
                                                             {course.provider}
                                                         </p>
-
-                                                        <p className="text-sm text-white/60 mt-3">
+                                                        <p className="mt-1.5 text-sm leading-relaxed text-white/55">
                                                             {course.direction}
                                                         </p>
-
-                                                        {course.link && (
-                                                            <a
-                                                                href={course.link}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="
-                                                                    inline-flex
-                                                                    items-center
-                                                                    gap-2
-                                                                    mt-4
-                                                                    text-sm
-                                                                    font-semibold
-                                                                    text-purple-400
-                                                                    hover:text-purple-300
-                                                                    transition-colors
-                                                                "
-                                                            >
-                                                                Course Details
-                                                                <span>↗</span>
-                                                            </a>
-                                                        )}
                                                     </div>
 
-                                                    <span
-                                                        className="
-                                                            shrink-0
-                                                            px-3
-                                                            py-1
-                                                            rounded-full
-                                                            text-[11px]
-                                                            font-semibold
-                                                            bg-purple-500/10
-                                                            border
-                                                            border-purple-500/20
-                                                            text-purple-300
-                                                        "
-                                                    >
-                                                        {course.status}
-                                                    </span>
-                                                </div>
-                                            </div>
+                                                    <div className="flex shrink-0 flex-col items-end gap-2">
+                                                        <span
+                                                            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                                                                course.status === "In Progress"
+                                                                    ? "border-purple-400/40 bg-purple-500/20 text-purple-200"
+                                                                    : "border-purple-500/20 bg-purple-500/10 text-purple-300/80"
+                                                            }`}
+                                                        >
+                                                            {course.status}
+                                                        </span>
+                                                        {course.link && (
+                                                            <ArrowUpRight className="h-3.5 w-3.5 text-purple-300/60 transition-colors group-hover:text-white" />
+                                                        )}
+                                                    </div>
+                                                </a>
+                                            </li>
                                         ))}
-                                    </div>
+                                    </ul>
                                 </div>
                             </div>
 
                         </div>
                     </div>
 
+                    {/* ================= PERSPECTIVES (compact) ================= */}
+                    <PerspectivesPreview />
+
                     {/* ================= INSPIRING CREATORS SECTION ================= */}
-                    <div className="mb-24">
-                        <div className="max-w-4xl mb-12">
-                            <p className="text-purple-400 text-sm uppercase tracking-widest font-semibold mb-2">
+                    <div className="mb-20">
+                        <div className="mx-auto mb-5 max-w-3xl text-center">
+                            <p className="mb-1.5 text-sm font-semibold uppercase tracking-widest text-purple-400">
                                 Inspiration
                             </p>
-                            <h3 className="text-3xl md:text-4xl font-bold text-white">
+                            <h3 className="text-3xl font-bold text-white md:text-4xl">
                                 Creators Who Inspire My Growth
                             </h3>
-                            <p className="text-white/60 text-base mt-2">
+                            <p className="mt-2 text-base text-white/60">
                                 Exceptional educators and professionals whose content keeps me pushing forward.
                             </p>
                         </div>
 
-                        <div className="grid lg:grid-cols-2 gap-8 items-center">
+                        <div className="grid gap-5 lg:grid-cols-2">
                             {/* CREATOR CARD CAROUSEL/VIEW */}
                             <div
                                 className="
-                                    rounded-[2.5rem]
+                                    flex
+                                    flex-col
+                                    rounded-2xl
                                     border
                                     border-purple-500/20
                                     bg-[#100a20]/90
                                     backdrop-blur-xl
-                                    p-8
-                                    md:p-10
+                                    p-6
+                                    md:p-7
                                     relative
                                     overflow-hidden
                                     shadow-2xl
@@ -676,36 +439,36 @@ export const Learning = () => {
                             >
                                 <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-purple-600/10 blur-3xl pointer-events-none" />
 
-                                <div className="flex items-center gap-5 mb-8 relative z-10">
+                                <div className="flex items-center gap-4 mb-5 relative z-10">
                                     <img
                                         loading="lazy"
                                         decoding="async"
                                         src={creator.image}
                                         alt={creator.name}
-                                        className="w-20 h-20 rounded-2xl object-cover border-2 border-purple-500/30 shadow-lg"
+                                        className="w-14 h-14 rounded-xl object-cover border-2 border-purple-500/30 shadow-lg"
                                     />
                                     <div>
                                         <h4 className="text-2xl font-bold text-white">
                                             {creator.name}
                                         </h4>
-                                        <p className="text-sm text-purple-400 font-medium mt-1">
+                                        <p className="text-base text-purple-400 font-medium mt-1">
                                             {creator.focus}
                                         </p>
                                     </div>
                                 </div>
 
-                                <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8 relative z-10">
+                                <p className="text-white/70 text-lg leading-relaxed mb-6 relative z-10">
                                     "{creator.description}"
                                 </p>
 
-                                <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 relative z-10">
+                                <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10 relative z-10">
                                     <div className="flex items-center gap-3">
                                         {creator.website && (
                                             <a
                                                 href={creator.website}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-300 hover:bg-purple-500/20 transition-all"
+                                                className="px-4 py-2 rounded-xl bg-purple-500/10 border border-purple-500/20 text-sm font-semibold text-purple-300 hover:bg-purple-500/20 transition-all"
                                             >
                                                 Website ↗
                                             </a>
@@ -715,7 +478,7 @@ export const Learning = () => {
                                                 href={creator.youtube}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-xs font-semibold text-red-300 hover:bg-red-500/20 transition-all"
+                                                className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-sm font-semibold text-red-300 hover:bg-red-500/20 transition-all"
                                             >
                                                 YouTube Channel ↗
                                             </a>
@@ -743,12 +506,12 @@ export const Learning = () => {
                             </div>
 
                             {/* CREATOR SELECTION LIST */}
-                            <div className="grid gap-3">
+                            <div className="grid gap-2.5">
                                 {creators.map((c, idx) => (
                                     <button
                                         key={idx}
                                         onClick={() => setActiveCreator(idx)}
-                                        className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between cursor-pointer ${
+                                        className={`w-full text-left px-4 py-3 rounded-2xl border transition-all duration-300 flex items-center justify-between cursor-pointer ${
                                             activeCreator === idx
                                                 ? "bg-purple-500/15 border-purple-500/50 shadow-lg shadow-purple-900/20"
                                                 : "bg-[#100a20]/60 border-white/10 hover:border-white/20 hover:bg-purple-500/[0.04]"
@@ -760,18 +523,18 @@ export const Learning = () => {
                                                 decoding="async"
                                                 src={c.image}
                                                 alt={c.name}
-                                                className="w-12 h-12 rounded-xl object-cover border border-white/10"
+                                                className="w-10 h-10 rounded-lg object-cover border border-white/10"
                                             />
                                             <div>
                                                 <h5 className="font-bold text-white text-base">
                                                     {c.name}
                                                 </h5>
-                                                <p className="text-xs text-white/50 mt-0.5">
+                                                <p className="text-sm text-white/50 mt-0.5">
                                                     {c.focus}
                                                 </p>
                                             </div>
                                         </div>
-                                        <span className="text-xs font-bold text-purple-400">
+                                        <span className="text-sm font-bold text-purple-400">
                                             {activeCreator === idx ? "Viewing" : "Select"}
                                         </span>
                                     </button>
@@ -782,30 +545,29 @@ export const Learning = () => {
 
                     {/* ================= LONG-TERM GOALS ================= */}
                     <div>
-                        <div className="max-w-4xl mb-12">
-                            <p className="text-purple-400 text-sm uppercase tracking-widest font-semibold mb-2">
+                        <div className="mx-auto mb-5 max-w-3xl text-center">
+                            <p className="mb-1.5 text-sm font-semibold uppercase tracking-widest text-purple-400">
                                 Vision
                             </p>
-                            <h3 className="text-3xl md:text-4xl font-bold text-white">
+                            <h3 className="text-3xl font-bold text-white md:text-4xl">
                                 Goals & Direction
                             </h3>
-                            <p className="text-white/60 text-base mt-2">
+                            <p className="mt-2 text-base text-white/60">
                                 Where I am steering my professional and personal development.
                             </p>
                         </div>
 
-                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             {goals.map((goal, index) => (
                                 <div
                                     key={index}
                                     className="
-                                        rounded-[2rem]
+                                        rounded-2xl
                                         border
                                         border-white/10
                                         bg-[#100a20]/80
                                         backdrop-blur-xl
-                                        p-6
-                                        md:p-7
+                                        p-5
                                         flex
                                         flex-col
                                         justify-between
@@ -816,13 +578,13 @@ export const Learning = () => {
                                     "
                                 >
                                     <div>
-                                        <span className="text-3xl font-black text-purple-400/40 font-mono">
+                                        <span className="text-2xl font-black text-purple-400/50 font-mono">
                                             {goal.number}
                                         </span>
-                                        <h4 className="text-lg font-bold text-white mt-4 mb-3">
+                                        <h4 className="text-lg font-bold text-white mt-2 mb-2">
                                             {goal.title}
                                         </h4>
-                                        <p className="text-xs md:text-sm text-white/50 leading-relaxed">
+                                        <p className="text-sm text-white/50 leading-relaxed">
                                             {goal.text}
                                         </p>
                                     </div>

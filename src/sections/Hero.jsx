@@ -109,7 +109,7 @@ export const Hero = () => {
         { icon: Medal, label: "Experience", value: "4+ Years" },
         { icon: BarChart3, label: "KPIs Managed", value: "40+" },
         { icon: BriefcaseBusiness, label: "Projects", value: "25+" },
-        { icon: TrendingUp, label: "Core Disciplines", value: "4" },
+        { icon: TrendingUp, label: "Core Disciplines", value: "3" },
     ];
 
     const kpiCategories = [
@@ -230,14 +230,14 @@ export const Hero = () => {
                 {/* STATS RIBBON */}
                 <div
                     ref={ribbonRef}
-                    className={`relative z-40 w-full max-w-5xl mx-auto px-6 mt-6 sm:mt-10 mb-24 sm:mb-28 lg:mb-32 transition-all ${
+                    className={`relative z-40 w-full max-w-6xl mx-auto px-6 mt-6 sm:mt-10 mb-24 sm:mb-28 lg:mb-32 transition-all ${
                         isRibbonInView ? "hero-fade-in-up" : "opacity-0"
                     }`}
                     style={{ animationDelay: "0.1s" }}
                 >
                     <div className="absolute inset-0 bg-purple-950/10 blur-3xl rounded-3xl pointer-events-none" />
 
-                    <div className="group relative overflow-visible rounded-2xl border border-white/[0.06] bg-gradient-to-r from-black/50 via-[#10061e]/60 to-black/50 p-5 sm:p-6 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-500 hover:-translate-y-1 hover:scale-[1.01] hover:border-purple-400/30 hover:shadow-[0_25px_70px_rgba(168,85,247,0.2)]">
+                    <div className="group relative overflow-visible rounded-2xl border border-white/[0.06] bg-gradient-to-r from-black/50 via-[#10061e]/60 to-black/50 p-6 sm:p-8 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-500 hover:-translate-y-1 hover:scale-[1.01] hover:border-purple-400/30 hover:shadow-[0_25px_70px_rgba(168,85,247,0.2)]">
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-purple-500/5 to-transparent transition-opacity duration-700 pointer-events-none" />
 
                         <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-purple-300/20 to-transparent transition-opacity duration-500 opacity-50 group-hover:opacity-100 group-hover:via-purple-200/70" />
@@ -281,11 +281,11 @@ export const Hero = () => {
                                             : undefined
                                     }
                                 >
-                                    <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white/90 via-purple-100/70 to-purple-200/40 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(168,85,247,0.12)] group-hover:from-white group-hover:via-purple-100 group-hover:to-purple-200 group-hover:drop-shadow-[0_4px_15px_rgba(168,85,247,0.3)] transition-all duration-500">
+                                    <span className="whitespace-nowrap text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white/90 via-purple-100/70 to-purple-200/40 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(168,85,247,0.12)] group-hover:from-white group-hover:via-purple-100 group-hover:to-purple-200 group-hover:drop-shadow-[0_4px_15px_rgba(168,85,247,0.3)] transition-all duration-500">
                                         {item.value}
                                     </span>
 
-                                    <span className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-purple-200/50 group-hover:text-purple-200/80 transition-colors duration-500">
+                                    <span className="mt-2 text-[10px] sm:text-sm font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-purple-200/50 group-hover:text-purple-200/80 transition-colors duration-500">
                                         {item.label}
                                     </span>
 

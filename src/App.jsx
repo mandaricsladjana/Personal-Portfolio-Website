@@ -69,6 +69,19 @@ const ProjectPage = lazy(() =>
     }))
 );
 
+// Learning & Perspectives reading pages
+const AllPerspectives = lazy(() =>
+    import("@/pages/AllPerspectives").then((module) => ({
+        default: module.AllPerspectives,
+    }))
+);
+
+const PerspectivePage = lazy(() =>
+    import("@/pages/PerspectivePage").then((module) => ({
+        default: module.PerspectivePage,
+    }))
+);
+
 function PageScrollArrow() {
     const [isAtBottom, setIsAtBottom] = useState(false);
 
@@ -161,54 +174,6 @@ function PageScrollArrow() {
 }
 
 function App() {
-    const [isResourcesOpen, setIsResourcesOpen] = useState(false);
-
-    const [hasResourcesBeenTriggered, setHasResourcesBeenTriggered] =
-        useState(false);
-
-    useEffect(() => {
-        let observer;
-        let animationFrame;
-
-        const findAboutSection = () => {
-            const aboutSection = document.getElementById("about");
-
-            if (!aboutSection) {
-                animationFrame =
-                    requestAnimationFrame(findAboutSection);
-                return;
-            }
-
-            observer = new IntersectionObserver(
-                ([entry]) => {
-                    if (entry.isIntersecting) {
-                        setHasResourcesBeenTriggered(true);
-                        setIsResourcesOpen(true);
-
-                        observer.disconnect();
-                    }
-                },
-                {
-                    threshold: 0.15,
-                }
-            );
-
-            observer.observe(aboutSection);
-        };
-
-        animationFrame = requestAnimationFrame(findAboutSection);
-
-        return () => {
-            if (animationFrame) {
-                cancelAnimationFrame(animationFrame);
-            }
-
-            if (observer) {
-                observer.disconnect();
-            }
-        };
-    }, []);
-
     return (
         <HashRouter>
             <ScrollToTop />
@@ -275,18 +240,7 @@ function App() {
                                         <About />
                                     </ScrollRevealPageElements>
 
-                                    <Resources
-                                        isOpen={isResourcesOpen}
-                                        onClose={() =>
-                                            setIsResourcesOpen(false)
-                                        }
-                                        onOpen={() =>
-                                            setIsResourcesOpen(true)
-                                        }
-                                        hasBeenTriggered={
-                                            hasResourcesBeenTriggered
-                                        }
-                                    />
+                                    <Resources />
 
                                     <ScrollRevealPageElements>
                                         <Learning />
@@ -348,6 +302,16 @@ function App() {
                         <Route
                             path="/projects/:projectId"
                             element={<ProjectPage />}
+                        />
+
+                        <Route
+                            path="/perspectives"
+                            element={<AllPerspectives />}
+                        />
+
+                        <Route
+                            path="/perspectives/:slug"
+                            element={<PerspectivePage />}
                         />
                     </Routes>
                 </Suspense>

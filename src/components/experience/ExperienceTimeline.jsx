@@ -113,8 +113,8 @@ export const ExperienceTimeline = ({ items, isInView }) => {
 
   return (
     <>
-      <div className="relative max-w-5xl mx-auto">
-        <div className="relative origin-top md:scale-[0.95]">
+      <div className="relative max-w-6xl mx-auto">
+        <div className="relative origin-top">
           <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-[-80px] w-[2px] bg-gradient-to-b from-purple-400/20 via-purple-400/80 to-transparent shadow-[0_0_18px_rgba(168,85,247,0.8)] hidden md:block" />
 
           <div className="absolute left-4 top-0 bottom-[-80px] w-[2px] bg-gradient-to-b from-purple-400/20 via-purple-400/80 to-transparent shadow-[0_0_18px_rgba(168,85,247,0.8)] md:hidden" />

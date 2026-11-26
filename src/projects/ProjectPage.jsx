@@ -2,7 +2,8 @@ import { lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
-import { projects } from "@/data/projects";
+import { isUpcoming, projects } from "@/data/projects";
+import { UpcomingNotice } from "@/components/projects/UpcomingFeature";
 
 /*
 |--------------------------------------------------------------------------
@@ -76,8 +77,12 @@ export const ProjectPage = () => {
     }
 
     return (
-        <Suspense fallback={<ProjectLoading />}>
-            <Page project={project} />
-        </Suspense>
+        <>
+            {isUpcoming(project) && <UpcomingNotice />}
+
+            <Suspense fallback={<ProjectLoading />}>
+                <Page project={project} />
+            </Suspense>
+        </>
     );
 };

@@ -1,7 +1,13 @@
+/*
+| Project cards. Order here = order on /pages and for previous/next links.
+| addedOn (YYYY-MM-DD): the home page shows the 4 newest projects first.
+| stage: "upcoming" + preview: shown under "In the Pipeline" on /pages instead of a card.
+| The detail page lives in src/projects/<id>/index.jsx.
+*/
 export const projects = [
     {
         id: "sql-cleaning-nashville",
-        featured: true,
+        addedOn: "2026-09-05",
         title: "Building a SQL Cleaning & Preparation Layer for Power BI",
         year: "2026",
         description:
@@ -17,7 +23,7 @@ export const projects = [
 
     {
         id: "power-bi-nashville",
-        featured: true,
+        addedOn: "2026-09-05",
         title: "Real Estate Data Quality Power BI Visualization",
         year: "2026",
         description:
@@ -33,7 +39,7 @@ export const projects = [
 
     {
         id: "azure-nashville",
-        featured: true,
+        addedOn: "2026-09-05",
         title: "From Excel to Power BI: Creating an Automated Data Pipeline Using Azure",
         year: "2026",
         description:
@@ -55,7 +61,7 @@ export const projects = [
 
     {
         id: "personal-portfolio-website",
-        featured: true,
+        addedOn: "2026-09-05",
         title: "My First Portfolio Website",
         year: "2026",
         description:
@@ -71,6 +77,26 @@ export const projects = [
 
     {
         id: "shop-floor-data-collecting-system",
+        addedOn: "2026-09-06",
+        // Upcoming work: shown under "In the Pipeline", not in the project grids.
+        stage: "upcoming",
+        preview: {
+            title: "Shop Floor Reporting System",
+            eyebrow: "Manufacturing analytics",
+            deck:
+                "A recreation of previous professional work: standardising how shop-floor work data from multiple external companies is collected, and turning fragmented Excel files into continuously available operational statistics.",
+            demonstrates: [
+                { title: "Data standardisation", text: "One structure for data from several external companies" },
+                { title: "Process automation", text: "Less manual collection and consolidation" },
+                { title: "Operational reporting", text: "Continuously available statistics and KPIs" },
+            ],
+            stackLabel: "Focus areas",
+            stack: ["Data Quality", "Process Automation", "KPI Analysis", "Reporting"],
+            milestones: ["Brief", "Design", "Build", "Launch"],
+            completedMilestones: 1,
+            status: "In planning",
+            note: "Results will be published after launch.",
+        },
         title: "Shop Floor Data Collection & Reporting System (Recreation of Previous Professional Work)",
         year: "2026",
         category: [
@@ -97,6 +123,25 @@ export const projects = [
 
     {
         id: "glowbyanadu_webshop",
+        addedOn: "2026-09-10",
+        // Upcoming work: shown in the "Next issue" feature, not in the project grids.
+        stage: "upcoming",
+        preview: {
+            title: "Boutique Webshop",
+            eyebrow: "Fashion e-commerce",
+            deck:
+                "An online store I'm designing and building for a clothing boutique, from product catalogue and checkout to a custom CMS, SEO and GA4 tracking.",
+            demonstrates: [
+                { title: "Web development", text: "Storefront, cart, checkout and CMS" },
+                { title: "Analytics & tracking", text: "GA4 and GTM across the customer journey" },
+                { title: "Digital marketing", text: "SEO structure ready for paid campaigns" },
+            ],
+            stack: ["React", "Tailwind CSS", "Custom CMS", "SEO", "GA4", "GTM"],
+            milestones: ["Brief", "Design", "Build", "Launch"],
+            completedMilestones: 1,
+            status: "In planning",
+            note: "Results will be published after launch.",
+        },
         title: "Building a Fully Functional Boutique Webshop with a Custom CMS, SEO Optimized and Integrated GA4",
         year: "2026",
         description:
@@ -115,4 +160,33 @@ export const projects = [
         status: "To be started",
         progress: 0,
     },
+
+    {
+        id: "centralised-kpi-dashboard",
+        addedOn: "2026-11-14",
+        title: "Centralised Manufacturing Quality KPI Reporting System",
+        year: "2026",
+        description:
+            "One governed data platform for five departments: a validated Python ETL, a SQL Server star schema on Azure and an 8-page Power BI report with one definition per KPI.",
+        image: "/ProfilePhotos/kpi-dashboard-cover.webp",
+        tags: [
+            "Python",
+            "SQL Server",
+            "Azure",
+            "Power BI",
+            "DAX"
+        ],
+        category: ["Data Analytics", "Business Intelligence", "SQL", "Cloud & Data Engineering"],
+        link: "",
+        github: "https://github.com/mandaricsladjana/Centralised-Management-Reporting-KPI-Automation-System",
+        status: "Ongoing",
+        progress: 75,
+    },
 ];
+
+// Upcoming work is shown in the "Next issue" feature, not in project grids.
+export const isUpcoming = (project) => project?.stage === "upcoming";
+
+export const completedProjects = projects.filter((project) => !isUpcoming(project));
+
+export const upcomingProjects = projects.filter(isUpcoming);

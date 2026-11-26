@@ -11,11 +11,11 @@ import { FaGithub } from "react-icons/fa6";
 |
 |   variant="featured"   home page "Selected Projects" (larger cover,
 |                        "View Case Study" button, GitHub icon)
-|   variant="catalog"    /pages "All Projects" (year badge, progress bar,
+|   variant="catalog"    /pages "All Projects" (year badge,
 |                        "View Project" and "GitHub" buttons)
 |
-| Optional project fields (video, github, progress, tags) are skipped
-| when missing.
+| Optional project fields (video, github, tags) are skipped when missing.
+| `progress` stays in the data but is not shown on cards.
 |--------------------------------------------------------------------------
 */
 
@@ -205,35 +205,6 @@ const CatalogContent = ({ project }) => (
                         </span>
                     ))}
                 </div>
-
-                {/* ================= PROJECT PROGRESS ================= */}
-                {project.progress !== undefined && (
-                    <div className="mb-6">
-                        <div className="flex items-center justify-between mb-2">
-                            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                                Progress
-                            </span>
-                            <span className="text-xs font-bold text-purple-300">
-                                {project.progress}%
-                            </span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                            <div
-                                className="
-                                    h-full
-                                    rounded-full
-                                    bg-primary
-                                    transition-all
-                                    duration-700
-                                    ease-out
-                                "
-                                style={{
-                                    width: `${project.progress}%`,
-                                }}
-                            />
-                        </div>
-                    </div>
-                )}
 
                 {/* ================= PROJECT BUTTONS ================= */}
                 <div className="flex flex-wrap gap-2.5 pt-4 border-t border-white/10">

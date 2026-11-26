@@ -1,6 +1,22 @@
 import { useState, useEffect, useRef } from "react";
-import { projects } from "@/data/projects";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { completedProjects } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+
+const HOME_PROJECT_COUNT = 4;
+
+// Newest first by addedOn; projects added on the same day keep the
+// later position in data/projects.js first.
+const latestProjects = completedProjects
+    .map((project, index) => ({ project, index }))
+    .sort(
+        (a, b) =>
+            (b.project.addedOn || "").localeCompare(a.project.addedOn || "") ||
+            b.index - a.index
+    )
+    .slice(0, HOME_PROJECT_COUNT)
+    .map(({ project }) => project);
 
 export const Projects = () => {
     const [isInView, setIsInView] = useState(false);
@@ -68,7 +84,7 @@ export const Projects = () => {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
-                        {projects.filter((project) => project.featured).map((project) => (
+                        {latestProjects.map((project) => (
                             <ProjectCard
                                 key={project.id}
                                 project={project}
@@ -76,6 +92,17 @@ export const Projects = () => {
                                 className={isInView ? "hero-fade-in-up" : "opacity-0"}
                             />
                         ))}
+                    </div>
+
+                    {/* All projects, with year and scope filters */}
+                    <div className="mt-14 flex justify-center">
+                        <Link
+                            to="/pages"
+                            className="group inline-flex items-center gap-3 rounded-full border-2 border-purple-400/50 bg-purple-500/10 px-8 py-3.5 text-base font-semibold text-purple-100 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-300 hover:bg-purple-500/20 hover:text-white hover:shadow-[0_0_25px_rgba(168,85,247,0.35)]"
+                        >
+                            View all projects
+                            <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </Link>
                     </div>
                 </div>
             </section>

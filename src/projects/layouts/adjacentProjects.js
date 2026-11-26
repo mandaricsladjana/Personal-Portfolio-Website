@@ -1,4 +1,4 @@
-import { projects } from "@/data/projects";
+import { completedProjects as projects } from "@/data/projects";
 
 /*
 | Previous / next project links for the detail pages, in the order of
