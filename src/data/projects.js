@@ -182,6 +182,28 @@ export const projects = [
         status: "Ongoing",
         progress: 75,
     },
+
+    {
+        id: "3d-shopfloor-tracking-system",
+        addedOn: "2026-12-07",
+        title: "3D Shopfloor Tracking System",
+        year: "2026",
+        description:
+            "A live, rotatable 3D factory showing the quality status of 10 production lines, in a React web app and inside Power BI through a custom visual, fed by a SQL Server pipeline with 18 data-quality checks.",
+        image: "/ProfilePhotos/shopfloor-3d-cover.webp",
+        tags: [
+            "Power BI",
+            "DAX",
+            "SQL Server",
+            "React",
+            "Three.js"
+        ],
+        category: ["Data Analytics", "Business Intelligence", "SQL", "Web Development", "Manufacturing"],
+        link: "",
+        github: "https://github.com/mandaricsladjana/3D-Shopfloor-Tracking-System",
+        status: "Finished",
+        progress: 100,
+    },
 ];
 
 // Upcoming work is shown in the "Next issue" feature, not in project grids.
