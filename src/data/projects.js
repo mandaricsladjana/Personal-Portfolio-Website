@@ -204,6 +204,29 @@ export const projects = [
         status: "Finished",
         progress: 100,
     },
+
+    {
+        id: "nashville-traditional-vs-ai",
+        addedOn: "2026-12-07",
+        title: "Nashville Real Estate: Traditional vs AI-Enhanced Reporting",
+        year: "2026",
+        description:
+            "More than a market analysis: the same Nashville housing data and Azure SQL views, rebuilt with AI as a pair-programmer into an 11-page, app-style Power BI report, and compared side by side with the original, traditionally built dashboard.",
+        image: "/ProfilePhotos/nashville-ai-cover.webp",
+        tags: [
+            "Power BI",
+            "DAX",
+            "PBIP / TMDL",
+            "Python",
+            "Azure SQL",
+            "AI-assisted"
+        ],
+        category: ["Data Analytics", "Business Intelligence", "SQL"],
+        link: "",
+        github: "https://github.com/mandaricsladjana/Nashville-Real-Estate-Traditional-vs-AI-Reporting",
+        status: "Finished",
+        progress: 100,
+    },
 ];
 
 // Upcoming work is shown in the "Next issue" feature, not in project grids.
