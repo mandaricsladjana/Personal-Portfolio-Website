@@ -11,9 +11,9 @@ export default {
         note:
             "Built on a realistic simulation of an automotive plant, Plant North · Vehicle & Components (fictional): 10 production lines, 3 shifts and 26 weeks of synthetic data.",
         status: "Completed",
-        image: "/ProfilePhotos/shopfloor-3d-hero.webp",
-        imageAlt: "Isometric 3D render of the factory hall with ten production lines, machines, robots and conveyors",
-        imageCaption: "The 3D factory hall. In the app and in Power BI, each line's bay is coloured by its live quality status.",
+        image: "/ProfilePhotos/shopfloor-3d-powerbi.webp",
+        imageAlt: "Power BI Shopfloor page: the live 3D factory hall with each production line coloured by status, plant KPI cards and the line status board",
+        imageCaption: "The Shopfloor page in Power BI: the live 3D factory, where each line's bay is coloured by its quality status, next to the plant KPIs and the line status board.",
     },
 
     facts: [
