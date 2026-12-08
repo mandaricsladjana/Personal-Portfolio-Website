@@ -145,7 +145,9 @@ export const Footer = () => {
                             "
                         >
                             <img
-                                src="/ProfilePhotos/LogoAlternative.png"
+                                loading="lazy"
+                                decoding="async"
+                                src="/ProfilePhotos/LogoAlternative.webp"
                                 alt="Sladjana Mandaric"
                                 className="w-full h-full object-cover"
                             />

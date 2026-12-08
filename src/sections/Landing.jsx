@@ -10,6 +10,114 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+// Opening ribbons. Class strings are written out in full so Tailwind keeps them.
+const ribbons = [
+  {
+    index: "01",
+    title: "Data Analytics",
+    tagline: "KPI reporting and dashboards that drive decisions",
+    tools: ["Power BI", "SQL", "Excel", "Azure / Fabric"],
+    Icon: BarChart3,
+    visual: "spark",
+    offset: "sm:mr-[80px] lg:mr-[100px]",
+    delay: "0.45s",
+    float: "0s",
+    line: "from-purple-500 via-indigo-400",
+    accent: "text-purple-300",
+    iconBox: "border-purple-400/30 bg-purple-500/10 text-purple-200 shadow-[0_0_28px_rgba(168,85,247,0.12)] group-hover:bg-purple-500/25 group-hover:shadow-[0_0_25px_rgba(168,85,247,0.4)]",
+    titleHover: "group-hover:text-purple-200",
+    chip: "border-purple-300/25 bg-purple-500/10 text-purple-100",
+    glow: "bg-purple-500/25",
+  },
+  {
+    index: "02",
+    title: "Ads Management",
+    tagline: "Meta and Google campaigns, tracked end to end",
+    tools: ["Google Ads", "Meta Ads", "GA4", "GTM"],
+    Icon: Megaphone,
+    visual: "bars",
+    offset: "sm:mr-[40px] lg:mr-[50px]",
+    delay: "0.65s",
+    float: "-2s",
+    line: "from-fuchsia-500 via-pink-400",
+    accent: "text-fuchsia-300",
+    iconBox: "border-fuchsia-400/30 bg-fuchsia-500/10 text-fuchsia-200 shadow-[0_0_28px_rgba(217,70,239,0.12)] group-hover:bg-fuchsia-500/25 group-hover:shadow-[0_0_25px_rgba(217,70,239,0.4)]",
+    titleHover: "group-hover:text-fuchsia-200",
+    chip: "border-fuchsia-300/25 bg-fuchsia-500/10 text-fuchsia-100",
+    glow: "bg-fuchsia-500/25",
+  },
+  {
+    index: "03",
+    title: "Web Development",
+    tagline: "Fast, responsive websites built to be found",
+    tools: ["React", "JavaScript", "Tailwind", "SEO"],
+    Icon: Code2,
+    visual: "code",
+    offset: "mr-0",
+    delay: "0.85s",
+    float: "-4s",
+    line: "from-violet-500 via-purple-400",
+    accent: "text-violet-300",
+    iconBox: "border-violet-400/30 bg-violet-500/10 text-violet-200 shadow-[0_0_28px_rgba(139,92,246,0.12)] group-hover:bg-violet-500/25 group-hover:shadow-[0_0_25px_rgba(139,92,246,0.4)]",
+    titleHover: "group-hover:text-violet-200",
+    chip: "border-violet-300/25 bg-violet-500/10 text-violet-100",
+    glow: "bg-violet-500/25",
+  },
+];
+
+// Small decorative animations, one per ribbon (not real data)
+const RibbonVisual = ({ type, className }) => {
+  if (type === "spark") {
+    return (
+      <svg viewBox="0 0 96 40" aria-hidden="true" className={className}>
+        <path d="M2 38 H94" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1" />
+        <polyline
+          className="ribbon-spark"
+          points="2,32 16,26 28,29 42,18 56,21 70,10 84,13 94,4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle className="ribbon-spark-dot" cx="94" cy="4" r="3" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (type === "bars") {
+    return (
+      <svg viewBox="0 0 96 40" aria-hidden="true" className={className}>
+        <path d="M2 38 H94" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1" />
+        {[10, 18, 14, 26, 22, 34].map((h, i) => (
+          <rect
+            key={i}
+            className="ribbon-bar"
+            style={{ animationDelay: `${i * 0.18}s` }}
+            x={6 + i * 15}
+            y={38 - h}
+            width="9"
+            height={h}
+            rx="2"
+            fill="currentColor"
+            fillOpacity={0.35 + i * 0.1}
+          />
+        ))}
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 96 40" aria-hidden="true" className={className}>
+      <text x="0" y="15" fontFamily="ui-monospace, monospace" fontSize="13" fill="currentColor" fillOpacity="0.8">&lt;/&gt;</text>
+      <rect x="30" y="6" width="40" height="5" rx="2.5" fill="currentColor" fillOpacity="0.35" />
+      <rect x="8" y="20" width="52" height="5" rx="2.5" fill="currentColor" fillOpacity="0.25" />
+      <rect x="8" y="31" width="30" height="5" rx="2.5" fill="currentColor" fillOpacity="0.45" />
+      <rect className="ribbon-caret" x="42" y="29" width="2.5" height="9" fill="currentColor" />
+    </svg>
+  );
+};
+
 // Multi-directional gliding background data items
 const floatingDataItems = [
   { text: "01", left: "8%", top: "12%", size: "text-4xl", duration: "24s", delay: "0s", dx: "80px", dy: "-60px" },
@@ -153,7 +261,7 @@ export function Landing() {
               style={{ animationDelay: "0.15s" }}
             >
               <Sparkles size={13} className="shrink-0 text-purple-400" />
-              DIGITAL PORTFOLIO <span className="text-purple-400/40">·</span> SLADJANA MANDARIC
+              SLADJANA MANDARIC <span className="text-purple-400/40">·</span> ENGINEER &amp; ANALYST
             </div>
 
             <h1
@@ -186,7 +294,7 @@ export function Landing() {
             >
               <button
                 onClick={() => showToast("Navigating to Work...")}
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-purple-600 via-violet-600 to-fuchsia-600 px-7 py-3.5 text-lg font-semibold text-white shadow-lg shadow-purple-600/30 transition-all duration-300 hover:scale-[1.03] hover:shadow-purple-600/50 active:scale-95 cursor-pointer"
+                className="btn-bling group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-purple-600 via-violet-600 to-fuchsia-600 px-7 py-3.5 text-lg font-semibold text-white shadow-lg shadow-purple-600/30 transition-all duration-300 hover:scale-[1.03] hover:shadow-purple-600/50 active:scale-95 cursor-pointer"
               >
                 <span>View My Work</span>
                 <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -205,115 +313,65 @@ export function Landing() {
           {/* RIGHT: STAGGERED RIBBON CARDS ENTERING FROM RIGHT */}
           <div className="relative z-20 ml-auto flex w-full max-w-[720px] flex-col items-end justify-center gap-3 pt-4 sm:pt-6 sm:gap-4 lg:pt-8 lg:gap-4">
 
-            {/* RIBBON CARD 01 */}
-            <div
-              className={`relative z-30 w-full max-w-[580px] sm:mr-[80px] lg:mr-[100px] ${
-                isInView ? "landing-tab-enter" : "opacity-0"
-              }`}
-              style={{ animationDelay: "0.45s" }}
-            >
-              <div className="ribbon-wrapper group relative">
-                <div className="ribbon-card service-card relative w-full p-5 text-left transition-all duration-500 sm:p-6 lg:p-7">
-                  <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-purple-500 via-indigo-400 to-transparent opacity-80" />
+            {ribbons.map((ribbon) => (
+              <div
+                key={ribbon.index}
+                className={`relative z-30 w-full max-w-[640px] ${ribbon.offset} ${
+                  isInView ? "landing-tab-enter" : "opacity-0"
+                }`}
+                style={{ animationDelay: ribbon.delay }}
+              >
+                <div className="ribbon-wrapper ribbon-float group relative" style={{ animationDelay: ribbon.float }}>
+                  {/* soft colour glow behind the card */}
+                  <div aria-hidden="true" className={`pointer-events-none absolute -right-6 top-1/2 h-24 w-40 -translate-y-1/2 rounded-full blur-3xl opacity-40 transition-opacity duration-500 group-hover:opacity-90 ${ribbon.glow}`} />
 
-                  <div className="relative z-10 flex items-center gap-4 pl-6 pr-4 sm:gap-5 sm:pl-10 sm:pr-6">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-purple-400/30 bg-purple-500/10 shadow-[0_0_28px_rgba(168,85,247,0.12)] sm:h-16 sm:w-16 text-purple-200 transition-all duration-300 group-hover:scale-110 group-hover:bg-purple-500/25 group-hover:text-white group-hover:shadow-[0_0_25px_rgba(168,85,247,0.4)]">
-                      <BarChart3 size={34} strokeWidth={1.7} />
-                    </div>
+                  <div className="ribbon-card service-card relative w-full p-5 text-left transition-all duration-500 sm:p-6 lg:p-7">
+                    <div className={`ribbon-sweep absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r ${ribbon.line} to-transparent opacity-80`} />
 
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-lg font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-purple-200 sm:text-xl lg:text-2xl">
-                        Data Analytics
-                      </h2>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {["Power BI", "SQL", "Excel", "Azure / Fabric"].map((skill) => (
-                          <span key={skill} className="rounded-full border border-purple-300/25 bg-purple-500/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-purple-100 sm:text-xs">
-                            {skill}
-                          </span>
-                        ))}
+                    {/* large index number */}
+                    <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1 select-none font-mono text-5xl font-black text-white/[0.04] transition-colors duration-500 group-hover:text-white/[0.08] sm:text-6xl">
+                      {ribbon.index}
+                    </span>
+
+                    <div className="relative z-10 flex items-center gap-4 pl-6 pr-2 sm:gap-5 sm:pl-10 sm:pr-4">
+                      <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 group-hover:scale-110 group-hover:text-white sm:h-16 sm:w-16 ${ribbon.iconBox}`}>
+                        <ribbon.Icon size={34} strokeWidth={1.7} />
                       </div>
-                    </div>
 
-                    <div aria-hidden="true" className="hidden shrink-0 text-purple-300/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-purple-100 sm:block" />
+                      <div className="min-w-0 flex-1">
+                        <h2 className={`text-lg font-bold tracking-tight text-white transition-colors duration-300 sm:text-xl lg:text-2xl ${ribbon.titleHover}`}>
+                          {ribbon.title}
+                        </h2>
+                        <p className="mt-1 text-xs leading-snug text-white/55 sm:text-sm">
+                          {ribbon.tagline}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {ribbon.tools.map((skill) => (
+                            <span key={skill} className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wide sm:text-xs ${ribbon.chip}`}>
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <RibbonVisual
+                        type={ribbon.visual}
+                        className={`hidden h-10 w-20 shrink-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100 sm:block ${ribbon.accent}`}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* RIBBON CARD 02 */}
-            <div
-              className={`relative z-25 w-full max-w-[580px] sm:mr-[40px] lg:mr-[50px] ${
-                isInView ? "landing-tab-enter" : "opacity-0"
-              }`}
-              style={{ animationDelay: "0.65s" }}
-            >
-              <div className="ribbon-wrapper group relative">
-                <div className="ribbon-card service-card relative w-full p-5 text-left transition-all duration-500 sm:p-6 lg:p-7">
-                  <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-fuchsia-500 via-pink-400 to-transparent opacity-80" />
-
-                  <div className="relative z-10 flex items-center gap-4 pl-6 pr-4 sm:gap-5 sm:pl-10 sm:pr-6">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-fuchsia-400/30 bg-fuchsia-500/10 shadow-[0_0_28px_rgba(217,70,239,0.12)] sm:h-16 sm:w-16 text-fuchsia-200 transition-all duration-300 group-hover:scale-110 group-hover:bg-fuchsia-500/25 group-hover:text-white group-hover:shadow-[0_0_25px_rgba(217,70,239,0.4)]">
-                      <Megaphone size={34} strokeWidth={1.7} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-lg font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-fuchsia-200 sm:text-xl lg:text-2xl">
-                        Ads Management
-                      </h2>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {["Google Ads", "Meta Ads", "GA4", "GTM"].map((skill) => (
-                          <span key={skill} className="rounded-full border border-fuchsia-300/25 bg-fuchsia-500/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-fuchsia-100 sm:text-xs">
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div aria-hidden="true" className="hidden shrink-0 text-fuchsia-300/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-fuchsia-100 sm:block" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* RIBBON CARD 03 */}
-            <div
-              className={`relative z-30 mr-0 w-full max-w-[580px] ${
-                isInView ? "landing-tab-enter" : "opacity-0"
-              }`}
-              style={{ animationDelay: "0.85s" }}
-            >
-              <div className="ribbon-wrapper group relative">
-                <div className="ribbon-card service-card relative w-full p-5 text-left transition-all duration-500 sm:p-6 lg:p-7">
-                  <div className="absolute left-0 right-0 top-0 h-[2px] bg-gradient-to-r from-violet-500 via-purple-400 to-transparent opacity-80" />
-
-                  <div className="relative z-10 flex items-center gap-4 pl-6 pr-4 sm:gap-5 sm:pl-10 sm:pr-6">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-violet-400/30 bg-violet-500/10 shadow-[0_0_28px_rgba(139,92,246,0.12)] sm:h-16 sm:w-16 text-violet-200 transition-all duration-300 group-hover:scale-110 group-hover:bg-violet-500/25 group-hover:text-white group-hover:shadow-[0_0_25px_rgba(139,92,246,0.4)]">
-                      <Code2 size={34} strokeWidth={1.7} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-lg font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-violet-200 sm:text-xl lg:text-2xl">
-                        Web Development
-                      </h2>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {["React", "JavaScript", "Tailwind", "SEO"].map((skill) => (
-                          <span key={skill} className="rounded-full border border-violet-300/25 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-violet-100 sm:text-xs">
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div aria-hidden="true" className="hidden shrink-0 text-violet-300/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-violet-100 sm:block" />
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
         {/* CUSTOM CSS STYLES & LUXURY BEZIER ANIMATION DEFINITIONS */}
         <style>{`
+          #landing {
+            --sweep-duration: 5s;
+          }
+
           .ribbon-wrapper {
             perspective: 1000px;
             overflow: visible !important;
@@ -472,9 +530,133 @@ export function Landing() {
             }
           }
 
+          /* RIBBON LIFE: gentle float, sweeping top line, mini visuals */
+          @keyframes ribbonFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+          }
+
+          .ribbon-float {
+            animation: ribbonFloat 6s ease-in-out infinite;
+          }
+
+          /* ONE LIGHT PASS, RIGHT TO LEFT, EVERY CYCLE:
+             it runs along the three ribbon lines first, then crosses the
+             "View My Work" button, then rests until the next cycle. */
+          .ribbon-sweep {
+            overflow: hidden;
+          }
+
+          .ribbon-sweep::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 30%;
+            pointer-events: none;
+            background: linear-gradient(
+              90deg,
+              transparent,
+              rgba(255, 255, 255, 0.95),
+              transparent
+            );
+            transform: translateX(360%);
+            animation: ribbonLight var(--sweep-duration) linear infinite;
+          }
+
+          @keyframes ribbonLight {
+            0% { transform: translateX(360%); opacity: 1; }
+            30% { transform: translateX(-110%); opacity: 1; }
+            30.01%, 100% { transform: translateX(-110%); opacity: 0; }
+          }
+
+          .btn-bling > * {
+            position: relative;
+            z-index: 2;
+          }
+
+          .btn-bling::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 45%;
+            pointer-events: none;
+            z-index: 1;
+            background: linear-gradient(
+              100deg,
+              transparent 0%,
+              rgba(255, 255, 255, 0.05) 30%,
+              rgba(255, 255, 255, 0.55) 50%,
+              rgba(255, 255, 255, 0.05) 70%,
+              transparent 100%
+            );
+            transform: translateX(340%) skewX(-18deg);
+            animation: buttonBling var(--sweep-duration) linear infinite;
+          }
+
+          /* starts the moment the ribbon light has finished */
+          @keyframes buttonBling {
+            0%, 30% { transform: translateX(340%) skewX(-18deg); }
+            52%, 100% { transform: translateX(-120%) skewX(-18deg); }
+          }
+
+          @keyframes sparkDraw {
+            0% { stroke-dashoffset: 130; }
+            55%, 85% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
+          }
+
+          .ribbon-spark {
+            stroke-dasharray: 130;
+            animation: sparkDraw 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+          }
+
+          @keyframes sparkDot {
+            0%, 45% { opacity: 0; transform: scale(0.4); }
+            55%, 85% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1); }
+          }
+
+          .ribbon-spark-dot {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparkDot 4.5s ease-out infinite;
+          }
+
+          @keyframes barGrow {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+          }
+
+          .ribbon-bar {
+            transform-box: fill-box;
+            transform-origin: bottom;
+            animation: barGrow 2.6s ease-in-out infinite;
+          }
+
+          @keyframes caretBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+          }
+
+          .ribbon-caret {
+            animation: caretBlink 1.1s steps(1) infinite;
+          }
+
           @media (prefers-reduced-motion: reduce) {
             .animate-data-glide {
               animation-duration: 60s !important;
+            }
+
+            .ribbon-float,
+            .ribbon-sweep::after,
+            .ribbon-spark,
+            .ribbon-spark-dot,
+            .ribbon-bar,
+            .ribbon-caret,
+            .btn-bling::before {
+              animation: none !important;
             }
           }
         `}</style>

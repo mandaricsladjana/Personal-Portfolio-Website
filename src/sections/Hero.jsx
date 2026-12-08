@@ -12,6 +12,44 @@ import {
 import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
 import { DataParticles } from "../components/DataParticles";
 
+const mindsetText = [
+    "I believe meaningful results begin with the way we approach a problem.",
+    "My work across quality engineering, data analytics, digital advertising, and web development is connected by a common mindset: think critically, understand the underlying factors, recognize opportunities, and build solutions with purpose.",
+    "I combine structured problem-solving with analytical thinking and creative execution to move beyond completing tasks toward understanding why things happen, what can be improved, and how to create measurable value.",
+];
+
+// Defined outside Hero so React keeps the same component between renders
+// instead of recreating (and remounting) it every time Hero re-renders.
+const MindsetContent = ({ mobile = false }) => (
+    <>
+        <div
+            className={`mb-${mobile ? "2" : "3"} flex items-center gap-2 pr-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-purple-200/70`}
+        >
+            <Sparkles size={13} className="text-purple-300" />
+        </div>
+
+        <h3
+            className={`mb-3 ${mobile ? "text-base" : "text-lg"} font-semibold leading-snug text-white`}
+        >
+            Different disciplines.{" "}
+            <span className="text-purple-300">One mindset.</span>
+        </h3>
+
+        <div className="space-y-3 text-xs leading-relaxed text-white/75">
+            {mindsetText.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+            ))}
+        </div>
+
+        <div className="mt-4 h-px w-full bg-gradient-to-r from-purple-400/50 via-fuchsia-400/20 to-transparent" />
+
+        <p className="mt-3 text-xs italic leading-relaxed text-purple-200/80">
+            Different challenges require different tools. What remains
+            consistent is my approach to solving them.
+        </p>
+    </>
+);
+
 export const Hero = () => {
     const [isCvPopupOpen, setIsCvPopupOpen] = useState(false);
     const [isRibbonInView, setIsRibbonInView] = useState(false);
@@ -71,7 +109,7 @@ export const Hero = () => {
         { icon: Medal, label: "Experience", value: "4+ Years" },
         { icon: BarChart3, label: "KPIs Managed", value: "40+" },
         { icon: BriefcaseBusiness, label: "Projects", value: "25+" },
-        { icon: TrendingUp, label: "Core Disciplines", value: "4" },
+        { icon: TrendingUp, label: "Core Disciplines", value: "3" },
     ];
 
     const kpiCategories = [
@@ -152,12 +190,6 @@ export const Hero = () => {
         },
     ];
 
-    const mindsetText = [
-        "I believe meaningful results begin with the way we approach a problem.",
-        "My work across quality engineering, data analytics, digital advertising, and web development is connected by a common mindset: think critically, understand the underlying factors, recognize opportunities, and build solutions with purpose.",
-        "I combine structured problem-solving with analytical thinking and creative execution to move beyond completing tasks toward understanding why things happen, what can be improved, and how to create measurable value.",
-    ];
-
     const socialLinks = [
         {
             name: "GitHub",
@@ -175,36 +207,6 @@ export const Hero = () => {
             href: "https://medium.com/@mandaricsladjana",
         },
     ];
-
-    const MindsetContent = ({ mobile = false }) => (
-        <>
-            <div
-                className={`mb-${mobile ? "2" : "3"} flex items-center gap-2 pr-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-purple-200/70`}
-            >
-                <Sparkles size={13} className="text-purple-300" />
-            </div>
-
-            <h3
-                className={`mb-3 ${mobile ? "text-base" : "text-lg"} font-semibold leading-snug text-white`}
-            >
-                Different disciplines.{" "}
-                <span className="text-purple-300">One mindset.</span>
-            </h3>
-
-            <div className="space-y-3 text-xs leading-relaxed text-white/75">
-                {mindsetText.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                ))}
-            </div>
-
-            <div className="mt-4 h-px w-full bg-gradient-to-r from-purple-400/50 via-fuchsia-400/20 to-transparent" />
-
-            <p className="mt-3 text-xs italic leading-relaxed text-purple-200/80">
-                Different challenges require different tools. What remains
-                consistent is my approach to solving them.
-            </p>
-        </>
-    );
 
     return (
         <>
@@ -228,14 +230,14 @@ export const Hero = () => {
                 {/* STATS RIBBON */}
                 <div
                     ref={ribbonRef}
-                    className={`relative z-40 w-full max-w-5xl mx-auto px-6 mt-6 sm:mt-10 mb-24 sm:mb-28 lg:mb-32 transition-all ${
+                    className={`relative z-40 w-full max-w-6xl mx-auto px-6 mt-6 sm:mt-10 mb-24 sm:mb-28 lg:mb-32 transition-all ${
                         isRibbonInView ? "hero-fade-in-up" : "opacity-0"
                     }`}
                     style={{ animationDelay: "0.1s" }}
                 >
                     <div className="absolute inset-0 bg-purple-950/10 blur-3xl rounded-3xl pointer-events-none" />
 
-                    <div className="group relative overflow-visible rounded-2xl border border-white/[0.06] bg-gradient-to-r from-black/50 via-[#10061e]/60 to-black/50 p-5 sm:p-6 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-500 hover:-translate-y-1 hover:scale-[1.01] hover:border-purple-400/30 hover:shadow-[0_25px_70px_rgba(168,85,247,0.2)]">
+                    <div className="group relative overflow-visible rounded-2xl border border-white/[0.06] bg-gradient-to-r from-black/50 via-[#10061e]/60 to-black/50 p-6 sm:p-8 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-500 hover:-translate-y-1 hover:scale-[1.01] hover:border-purple-400/30 hover:shadow-[0_25px_70px_rgba(168,85,247,0.2)]">
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-purple-500/5 to-transparent transition-opacity duration-700 pointer-events-none" />
 
                         <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-purple-300/20 to-transparent transition-opacity duration-500 opacity-50 group-hover:opacity-100 group-hover:via-purple-200/70" />
@@ -279,11 +281,11 @@ export const Hero = () => {
                                             : undefined
                                     }
                                 >
-                                    <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white/90 via-purple-100/70 to-purple-200/40 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(168,85,247,0.12)] group-hover:from-white group-hover:via-purple-100 group-hover:to-purple-200 group-hover:drop-shadow-[0_4px_15px_rgba(168,85,247,0.3)] transition-all duration-500">
+                                    <span className="whitespace-nowrap text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white/90 via-purple-100/70 to-purple-200/40 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(168,85,247,0.12)] group-hover:from-white group-hover:via-purple-100 group-hover:to-purple-200 group-hover:drop-shadow-[0_4px_15px_rgba(168,85,247,0.3)] transition-all duration-500">
                                         {item.value}
                                     </span>
 
-                                    <span className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-purple-200/50 group-hover:text-purple-200/80 transition-colors duration-500">
+                                    <span className="mt-2 text-[10px] sm:text-sm font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-purple-200/50 group-hover:text-purple-200/80 transition-colors duration-500">
                                         {item.label}
                                     </span>
 
@@ -483,7 +485,9 @@ export const Hero = () => {
 
                                 <div className="relative">
                                     <img
-                                        src="/ProfilePhotos/profile-picture-vector-edit.png"
+                                        fetchPriority="high"
+                                        decoding="async"
+                                        src="/ProfilePhotos/profile-picture-vector-edit.webp"
                                         alt="Sladjana Mandaric"
                                         className="w-full aspect-4/5 object-cover"
                                         style={{
